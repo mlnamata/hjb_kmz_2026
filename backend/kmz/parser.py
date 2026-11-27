@@ -8,7 +8,6 @@ když přibude pole, přidej ho sem, ať ho mají všichni.
 """
 from __future__ import annotations
 
-import hashlib
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass, field
@@ -118,9 +117,67 @@ def _doc_text(el: ET.Element, meta: dict[str, str]) -> str:
     return text
 
 
-def _stable_id(case_id: str, i: int, typ: str, when: str) -> str:
-    h = hashlib.sha1(f"{case_id}|{i}|{typ}|{when}".encode()).hexdigest()[:6]
-    return f"{typ.split('.')[-1][:4].upper()}-{i:03d}-{h}"
+# Zkratky typů pro čitelná ID ve stylu MDTcore (`P03-img03`): `SYN-0008-epi07`, citace `SYN-0008-epi07#2`.
+DOC_ABBR = {
+    "INP.Epikriza": "epi", "INP.ZaverecnaZprava": "zav", "OPE.Protokol": "ope", "INP.PrijmaciZprava": "prij",
+    "RIS.Nalez": "ris", "LAB.Metoda": "lab", "AMB.Zaznam": "amb", "PAC.Anamneza": "anam", "PAC.Alergie": "alerg",
+    "INP.HospZprava": "hosp", "RCP.Lek": "rcp", "RCP.Hlavicka": "rcph", "AMB.Karta": "ambk",
+    "RIS.Zadanka": "risz", "RIS.Vysetreni": "risv", "LAB.Zadanka": "labz",
+}
+
+_HEADER = re.compile(r"^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^\n:]{0,40}:(?:\s|$)")
+
+
+def split_paragraphs(text: str) -> list[tuple[int, int, int]]:
+    """[(index od 1, start, end)] – STEJNÝ algoritmus jako MDTcore `services/ai/text.py::split_paragraphs`.
+
+    Odstavec končí prázdným řádkem nebo řádkem-hlavičkou („Epikríza:“). Díky tomu `#n` v Evidence ID
+    znamená v KMZ i v MDTcore totéž. Měníš-li to, změň to v obou projektech (docs/14_INTEROP_MDTCORE.md).
+    """
+    out: list[tuple[int, int, int]] = []
+    start = end = None
+    pos = 0
+    for line in text.splitlines(keepends=True):
+        content = line.rstrip("\r\n")
+        line_start, pos = pos, pos + len(line)
+        if not content.strip():
+            if start is not None:
+                out.append((len(out) + 1, start, end))
+                start = None
+            continue
+        if start is not None and _HEADER.match(content.strip()):
+            out.append((len(out) + 1, start, end))
+            start = None
+        if start is None:
+            start = line_start + (len(content) - len(content.lstrip()))
+        end = line_start + len(content.rstrip())
+    if start is not None:
+        out.append((len(out) + 1, start, end))
+    return out
+
+
+def paragraph_of(text: str, offset: int | None) -> int | None:
+    if offset is None:
+        return None
+    for idx, s, e in split_paragraphs(text):
+        if s <= offset <= e:
+            return idx
+    return None
+
+
+def evidence_id(doc: "Document", start: int | None = None) -> str:
+    """Evidence ID ve formátu MDTcore: `<doc_id>` nebo `<doc_id>#<odstavec>`."""
+    n = paragraph_of(doc.text, start)
+    return f"{doc.doc_id}#{n}" if n else doc.doc_id
+
+
+def assign_ids(case_id: str, docs: list[Document]) -> None:
+    """`SYN-0008-epi01`, `SYN-0008-epi02`, … v chronologickém pořadí (FHIR id: [A-Za-z0-9-.]{1,64})."""
+    counter: dict[str, int] = {}
+    for d in docs:
+        ab = DOC_ABBR.get(d.type) or re.sub(r"[^a-z0-9]", "", d.type.split(".")[-1].lower())[:5] or "doc"
+        counter[ab] = counter.get(ab, 0) + 1
+        d.doc_id = f"{case_id}-{ab}{counter[ab]:02d}"
 
 
 def load_case(path: str | Path) -> Case:
@@ -149,7 +206,7 @@ def load_case(path: str | Path) -> Case:
         t = parse_rel_time(meta.get("DateTimeofDocument") or when) or parse_rel_time(when) or (0, 0.0)
         docs.append(
             Document(
-                doc_id=_stable_id(case_id, i, typ, when),
+                doc_id="",  # přiřadí se po seřazení (čitelná, deterministická ID)
                 type=typ,
                 label=DOC_TYPE_LABELS.get(typ, typ),
                 day=t[0],
@@ -161,6 +218,7 @@ def load_case(path: str | Path) -> Case:
             )
         )
     docs.sort(key=lambda d: (d.hours, d.type))
+    assign_ids(case_id, docs)
 
     # demografie – z operačního protokolu nebo závěrečné zprávy: "[žena, 66 let]"
     sex = age = None

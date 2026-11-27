@@ -17,7 +17,7 @@ import os
 import re
 
 from . import cdc
-from .parser import Case
+from .parser import Case, evidence_id
 from .schemas import Alternative, Complication, Evidence, Flag, Prediction
 from .textutil import verify_quote
 
@@ -207,7 +207,8 @@ def to_prediction(case: Case, out: dict) -> Prediction:
                     if ok:
                         d = dd
                         break
-            evs.append(Evidence(doc_id=d.doc_id if d else e.get("doc_id", "?"), doc_type=d.type if d else "?",
+            evs.append(Evidence(doc_id=d.doc_id if d else e.get("doc_id", "?"),
+                                evidence_id=evidence_id(d, s) if d else None, doc_type=d.type if d else "?",
                                 when=d.when if d else "?", day=d.day if d else (c.get("day") or 0),
                                 quote=e.get("quote", ""), start=s, end=en, verified=bool(ok)))
         mapped = LEVELS.get(c.get("intervention_level"), c.get("grade"))

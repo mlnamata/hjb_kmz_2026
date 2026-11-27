@@ -5,6 +5,7 @@ export const GRADES: Grade[] = ["0", "I", "II", "IIIa", "IIIb", "IVa", "IVb", "V
 
 export interface Evidence {
   doc_id: string;
+  evidence_id?: string | null; // MDTcore formát "SYN-0008-epi07#2"
   doc_type: string;
   when: string;
   day: number;

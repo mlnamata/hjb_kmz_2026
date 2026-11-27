@@ -76,8 +76,15 @@ def audit(cid: str):
 
 
 @app.get("/cases/{cid}/fhir")
-def fhir_bundle(cid: str):
-    return svc.fhir_bundle(_case(cid))
+def fhir_bundle(cid: str, patient_id: str | None = None, include_patient: bool = True):
+    """FHIR R4 transaction Bundle (PUT Typ/id). Pro zápis do MDTcore IRIS: ?patient_id=P03&include_patient=false"""
+    return svc.fhir_bundle(_case(cid), patient_id, include_patient)
+
+
+@app.get("/interop/v1/mdtcore/{cid}")
+def interop_mdtcore(cid: str, patient_id: str | None = None):
+    """Blok „Pooperační průběh“ v kontraktech MDTcore (Claim[], RedFlag[], TimelineEvent[]). docs/14_INTEROP_MDTCORE.md"""
+    return svc.mdtcore_section(_case(cid), patient_id)
 
 
 @app.get("/feedback.csv", response_class=PlainTextResponse)

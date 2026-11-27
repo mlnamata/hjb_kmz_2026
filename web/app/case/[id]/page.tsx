@@ -161,7 +161,7 @@ export default function CasePage() {
                 {c.evidence.map((e, i) => (
                   <div key={i} className={`quote${e.verified ? "" : " unverified"}`} role="button" tabIndex={0}
                     onClick={() => setActive(e)} onKeyDown={(k) => k.key === "Enter" && setActive(e)}>
-                    „{e.quote}“ <span className="muted">— {e.doc_type.split(".")[1] ?? e.doc_type}, {e.when}{e.verified ? "" : " · CITACE NEOVĚŘENA"}</span>
+                    „{e.quote}“ <span className="muted">— [{e.evidence_id ?? e.doc_id}] {e.doc_type.split(".")[1] ?? e.doc_type}, {e.when}{e.verified ? "" : " · CITACE NEOVĚŘENA"}</span>
                   </div>
                 ))}
               </div>

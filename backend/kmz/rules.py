@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 from . import cdc
-from .parser import Case, Document
+from .parser import Case, Document, evidence_id
 from .schemas import Alternative, Complication, Evidence, Flag, Prediction
 from .textutil import find_all, norm, rx, sentence_around
 
@@ -80,8 +80,8 @@ def get_rules(reload: bool = False) -> Rules:
 # --------------------------------------------------------------------------- utils
 def _ev(doc: Document, start: int, end: int, expand: bool = True) -> Evidence:
     s, e = sentence_around(doc.text, start, end) if expand else (start, end)
-    return Evidence(doc_id=doc.doc_id, doc_type=doc.type, when=doc.when, day=doc.day,
-                    quote=doc.text[s:e].strip(), start=s, end=e)
+    return Evidence(doc_id=doc.doc_id, evidence_id=evidence_id(doc, start), doc_type=doc.type, when=doc.when,
+                    day=doc.day, quote=doc.text[s:e].strip(), start=s, end=e)
 
 
 def _grade(g) -> str:

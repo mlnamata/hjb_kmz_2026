@@ -110,11 +110,17 @@ class Service:
             "max_hours": max((d.hours for d in self.cases[cid].documents), default=0),
         }
 
-    def fhir_bundle(self, cid: str) -> dict:
+    def fhir_bundle(self, cid: str, patient_id: str | None = None, include_patient: bool = True) -> dict:
         c, p = self.cases[cid], self.preds[cid]
         risks, _ = signals.risk_factors(c)
         hist = [h for h in store.history(cid) if h["action"] in ("confirm", "correct", "unclear")]
-        return fhir.to_bundle(c, p, self.sig[cid]["alerts"], risks, hist[-1] if hist else None)
+        return fhir.to_bundle(c, p, self.sig[cid]["alerts"], risks, hist[-1] if hist else None,
+                              patient_id=patient_id, include_patient=include_patient)
+
+    def mdtcore_section(self, cid: str, patient_id: str | None = None) -> dict:
+        from .interop import mdtcore_section
+
+        return mdtcore_section(self.cases[cid], self.preds[cid], self.sig[cid]["alerts"], patient_id)
 
     def review(self, cid: str, action: str, grade: str | None, reason: str, reviewer: str) -> dict:
         p = self.preds[cid]

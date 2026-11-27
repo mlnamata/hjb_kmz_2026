@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 from . import cdc
-from .parser import Case, Document
+from .parser import Case, Document, evidence_id
 from .schemas import Alert, Evidence, RiskFactor, Signal
 from .textutil import find_all, norm, rx, sentence_around
 
@@ -31,7 +31,8 @@ def get_cfg(reload: bool = False) -> dict:
 
 def _ev(d: Document, s: int, e: int) -> Evidence:
     a, b = sentence_around(d.text, s, e, max_len=200)
-    return Evidence(doc_id=d.doc_id, doc_type=d.type, when=d.when, day=d.day, quote=d.text[a:b].strip(), start=a, end=b)
+    return Evidence(doc_id=d.doc_id, evidence_id=evidence_id(d, s), doc_type=d.type, when=d.when, day=d.day,
+                    quote=d.text[a:b].strip(), start=a, end=b)
 
 
 def doc_signals(d: Document, cfg: dict) -> list[Signal]:

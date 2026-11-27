@@ -13,6 +13,7 @@ Grade = Literal["0", "I", "II", "IIIa", "IIIb", "IVa", "IVb", "V"]
 
 class Evidence(BaseModel):
     doc_id: str
+    evidence_id: str | None = None  # MDTcore formát: "SYN-0008-epi07#2" (doc_id#odstavec)
     doc_type: str
     when: str
     day: int
