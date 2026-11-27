@@ -90,3 +90,28 @@ echo -e "KMZ_LLM_PROVIDER=ollama\nOLLAMA_MODEL=qwen2.5:3b" | sudo tee -a /etc/km
 - Port 8000 obsazený → `sudo lsof -i :8000`.
 - Pomalé načítání → `htop`; Claude C dodá cache predikcí.
 - Časté odpojování Wi-Fi na hackathonu → tunel se sám obnoví (Restart=always), u varianty A se ale změní URL.
+
+## 9. R.U.Ch. hub na RPi (koordinace agentů – jen pokud to tým zvolí, KMZ-032/072)
+Všichni agenti na všech počítačích se připojují do jedné R.U.Ch. místnosti ([docs/13_RUCH.md](docs/13_RUCH.md)).
+Lokální hub je vidět jen z jednoho počítače, proto ho tu spustíme a vystavíme tunelem.
+```bash
+# Node 22.13+ (hub potřebuje node:sqlite)
+node -v || true
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs
+mkdir -p ~/.ruch/backups
+for f in ruch-hub.service ruch-tunnel.service; do
+  sed -e "s#__USER__#$(id -un)#g" deploy/rpi/$f | sudo tee /etc/systemd/system/$f >/dev/null; done
+sudo systemctl daemon-reload && sudo systemctl enable --now ruch-hub ruch-tunnel
+sleep 15 && cat ~/ruch_hub_url.txt            # https://xxxx.trycloudflare.com = adresa hubu
+echo "RUCH_PUBLIC_URL=$(cat ~/ruch_hub_url.txt)" | sudo tee /etc/ruch.env && sudo systemctl restart ruch-hub
+curl -s "$(cat ~/ruch_hub_url.txt)" | head -c 200
+```
+Adresu hubu nahlas člověku. **Místnost zakládá člověk** (owner link je jen jeho), kód pro agenty se posílá soukromě.
+Změní-li se URL tunelu (restart), agenti použijí `--hub <nová URL>`; místnosti zůstávají v `~/.ruch/hub.db`.
+
+## 10. Připojení Clauda na RPi do R.U.Ch.
+```bash
+./scripts/ruch_setup.sh
+node .ruch/ruch.mjs join <KOD> --name G-RPi --hub <URL hubu>
+node .ruch/ruch.mjs start "provoz RPi: API + tunel + hub" --rules "RPi je jen runner, necommituju"
+```

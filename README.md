@@ -1,4 +1,4 @@
-# Komplikace mezi řádky – Hack jak Brno 2026 (výzva č. 4, FN Brno)
+# PULZ – Komplikace mezi řádky · Hack jak Brno 2026 (výzva č. 4, FN Brno)
 
 **AI asistent, který z hospitalizační dokumentace navrhne stupeň pooperační komplikace podle Clavien–Dindo,
 ukáže důkaz v textu a míru jistoty, nechá lékaře jedním klikem potvrdit nebo opravit stupeň a varuje dřív,
@@ -34,8 +34,12 @@ docs/             strategie, rešerše, tým, data, pravidla, FHIR, prezentace, 
 ```
 
 ## Pro tým
-- **[CLAUDE.md](CLAUDE.md)** – pravidla pro všechny Claude instance (git na main, vlastnictví souborů, kvalita)
-- **[docs/03_TYM_4_CLAUDE.md](docs/03_TYM_4_CLAUDE.md)** – role A/B/C/D + startovní prompty
+- **[ZADANI.md](ZADANI.md)** – master zadání řešení (co, proč to vyhraje, matice splnění zadání, kritéria poroty)
+- **[zadani/](zadani/README.md)** – dílčí zadání A–H se startovními prompty · **[TASKS.md](TASKS.md)** + GitHub Issues (`gh issue list --label role:X`)
+- **[AGENTS.md](AGENTS.md)** – pravidla pro všechny agenty (CLAUDE.md ho importuje): **R.U.Ch. a `gh` povinně**, push na main
+- **[docs/13_RUCH.md](docs/13_RUCH.md)** – koordinace agentů přes [R.U.Ch.](https://github.com/mlnamata/RUCh)
+- **[docs/14_INTEROP_MDTCORE.md](docs/14_INTEROP_MDTCORE.md)** – kompatibilita s [MDTcore](https://github.com/Plokar/Rakhaton2026) (FHIR/IRIS, Evidence ID, kontrakt `kmz-mdtcore/1`)
+- **[docs/03_TYM_4_CLAUDE.md](docs/03_TYM_4_CLAUDE.md)** – kdo je kdo
 - **[docs/STATUS.md](docs/STATUS.md)** – kdo na čem dělá
 - **[RASPBERRY_PI.md](RASPBERRY_PI.md)** – nasazení backendu
 - **[docs/02_STRATEGIE.md](docs/02_STRATEGIE.md)** – jak vyhrát

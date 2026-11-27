@@ -3,6 +3,8 @@
 Formát: `- [x] hotovo`, `- [ ] rozpracováno`, `!! blokuje`, `@X: vzkaz pro roli X`.
 
 ## Společné
+- R.U.Ch. hub: _doplní C (adresa hubu smí sem, KÓD MÍSTNOSTI NE)_
+- Úkoly: GitHub Issues (`gh issue list`), přehled TASKS.md
 - Veřejná URL API (RPi): _doplní C_
 - Web (Vercel): _doplní D_
 - Labely od zadavatele: **ANO** – ukázka `data/labels_sample.csv` (9 řádků, pravidla 9/9). Celý soubor → `data/labels.csv` (!! doplnit)

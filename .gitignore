@@ -21,3 +21,6 @@ web/.vercel/
 web/out/
 # os
 .DS_Store
+
+# R.U.Ch. klient + identita agenta (tajemství!)
+.ruch/
