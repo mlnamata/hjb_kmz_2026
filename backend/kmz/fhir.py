@@ -145,7 +145,8 @@ def to_bundle(case: Case, pred: Prediction, alerts: list | None = None, risks: l
                     "clinicalStatus": {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "resolved"}]},
                     "verificationStatus": {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
                                                        "code": "confirmed" if status == "final" else "provisional"}]},
-                    "category": [{"coding": [{"system": f"{CS}/kategorie", "code": "pooperacni-komplikace"}], "text": c.category}],
+                    "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "encounter-diagnosis"},
+                                             {"system": f"{CS}/kategorie", "code": "pooperacni-komplikace"}], "text": c.category}],
                     "code": {"text": c.label}, "subject": _ref("Patient", pid), "encounter": _ref("Encounter", hosp),
                     "onsetDateTime": _dt((c.day or 0) * 24), "evidence": [{"detail": docs}] if docs else [],
                     "note": [{"text": f"[{e.evidence_id or e.doc_id}] „{e.quote}“"} for e in c.evidence]})
@@ -162,6 +163,7 @@ def to_bundle(case: Case, pred: Prediction, alerts: list | None = None, risks: l
                 "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey"}]}],
                 "code": {"coding": [CDC_OBS_CODE], "text": "Nejvyšší Clavien–Dindo stupeň hospitalizace"},
                 "subject": _ref("Patient", pid), "encounter": _ref("Encounter", hosp),
+                "effectiveDateTime": _dt((case.discharge_day or 0) * 24),
                 "valueCodeableConcept": _grade_cc(final_grade), "device": _ref("Device", DEVICE_ID),
                 "hasMember": [t for t in targets if t["reference"].startswith("Observation/")],
                 "component": [
@@ -198,7 +200,7 @@ def to_bundle(case: Case, pred: Prediction, alerts: list | None = None, risks: l
     prov_id = f"{hosp}-prov" + (f"-r{review['id']}" if review and review.get("id") else "")
     res.append({"resourceType": "Provenance", "id": prov_id, "meta": _meta(False), "target": targets,
                 "recorded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "activity": {"text": "Návrh AI" + (f" + revize lékařem ({review['action']}): {review.get('reason', '')}" if review else "")},
+                "activity": {"text": ("Návrh AI" + (f" + revize lékařem ({review['action']}): {review.get('reason') or ''}" if review else "")).strip(" :")},
                 "agent": agents,
                 "entity": [{"role": "source", "what": _ref("DocumentReference", sid(d))} for d in sorted(ev_docs) if d in by_id]})
 

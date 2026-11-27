@@ -123,7 +123,7 @@ export default function QueuePage() {
         </div>
       </section>
       <p className="disclaimer">
-        Zdroj dat: {source === "live" ? "živé API" : "statická demo data"} · Podpůrný nástroj, ne diagnostika – návrh stupně vždy potvrzuje lékař.
+        Zdroj dat: {source === "live" ? "živé API" : `statická demo data (ukázkový výběr ${rows.length} případů; statistiky za celý dataset)`} · Podpůrný nástroj, ne diagnostika – návrh stupně vždy potvrzuje lékař.
         Fronta řadí nejisté případy jako první.
       </p>
     </>

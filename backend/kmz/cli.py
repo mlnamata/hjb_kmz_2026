@@ -110,9 +110,12 @@ def cmd_export_web(a):
     svc = Service(a.data)
     out = Path(a.out or ROOT / "web" / "public" / "demo")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "cases.json").write_text(json.dumps(svc.list_cases(), ensure_ascii=False), encoding="utf-8")
-    ids = [c["case_id"] for c in svc.list_cases()]
+    rows = svc.list_cases()
+    ids = [c["case_id"] for c in rows]
     pick = ids if a.all else svc.showcase_ids(a.n)
+    # demo fronta = jen případy, které mají exportovaný detail (jinak by klik skončil chybou); statistiky jsou za všechny
+    keep = set(pick)
+    (out / "cases.json").write_text(json.dumps([r for r in rows if r["case_id"] in keep], ensure_ascii=False), encoding="utf-8")
     (out / "case").mkdir(exist_ok=True)
     for cid in pick:
         (out / "case" / f"{cid}.json").write_text(json.dumps(svc.case_detail(cid), ensure_ascii=False), encoding="utf-8")

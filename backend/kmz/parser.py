@@ -120,8 +120,9 @@ def _doc_text(el: ET.Element, meta: dict[str, str]) -> str:
 # Zkratky typů pro čitelná ID ve stylu MDTcore (`P03-img03`): `SYN-0008-epi07`, citace `SYN-0008-epi07#2`.
 DOC_ABBR = {
     "INP.Epikriza": "epi", "INP.ZaverecnaZprava": "zav", "OPE.Protokol": "ope", "INP.PrijmaciZprava": "prij",
-    "RIS.Nalez": "ris", "LAB.Metoda": "lab", "AMB.Zaznam": "amb", "PAC.Anamneza": "anam", "PAC.Alergie": "alerg",
-    "INP.HospZprava": "hosp", "RCP.Lek": "rcp", "RCP.Hlavicka": "rcph", "AMB.Karta": "ambk",
+    "RIS.Nalez": "ris", "LAB.Metoda": "labm", "AMB.Zaznam": "amb", "PAC.Anamneza": "anam", "PAC.Alergie": "alerg",
+    # pozor na kolize s MDTcore ids.py: "lab\d+" = DiagnosticReport, "hosp\d+" = náš Encounter → jiné zkratky
+    "INP.HospZprava": "hzp", "RCP.Lek": "rcp", "RCP.Hlavicka": "rcph", "AMB.Karta": "ambk",
     "RIS.Zadanka": "risz", "RIS.Vysetreni": "risv", "LAB.Zadanka": "labz",
 }
 

@@ -96,10 +96,12 @@ _PATIENT_PREFIX = re.compile(r'(P\d{2,3}|SYN-\d{4})-(.+)')
     (r'hosp\d+-risk', 'RiskAssessment'),
     (r'hosp\d+-prov(-r\d+)?', 'Provenance'),
     (r'hosp\d+-proc\d+', 'Procedure'),
-    (r'(epi|zav|ope|prij|ris|lab|amb|anam|alerg|hosp|rcp)\d+', 'DocumentReference'),
+    (r'(epi|zav|ope|prij|ris|labm|amb|anam|alerg|hzp|rcp|rcph)\d+', 'DocumentReference'),
 ```
-Pozn.: vzor `lab\d+` už v MDTcore znamená `DiagnosticReport` – u pacientů `Pxx` proto PULZ při zápisu do jejich IRIS
-používá dokumenty, které už existují (citujeme jejich ID), a vlastní dokumenty jen u `SYN-*`. Kolizi řeší KMZ-062.
+**Ověřeno jejich kódem (pá 27. 11.):** s tímto patchem jejich `parse_evidence_id` rozpozná 1 132/1 132 Evidence ID (komplikace + alerty, všech 500 případů;
+bez patche 0) a `resource_type_for_id` určí správně typ všech 5 078 resource ID z našich bundlů. Zkratky dokumentů PULZ jsou
+zvolené tak, aby nekolidovaly s jejich vzory (`lab\d+` = DiagnosticReport → my `labm`; `hosp\d+` = náš Encounter → dokument
+hospitalizace `hzp`). Odstavce: jejich `split_paragraphs` na všech 12 625 našich dokumentech = náš výsledek (91 545 odstavců).
 
 ## 8. Co se nesmí změnit bez obou týmů
 Formát Evidence ID, algoritmus odstavců, konvence ID, `contract` verze, význam severity. Změna = nová verze + záznam

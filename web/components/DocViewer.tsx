@@ -4,11 +4,19 @@ import { useEffect, useRef } from "react";
 import type { DocumentT, Evidence } from "@/lib/types";
 
 function highlight(text: string, spans: { start: number; end: number; active: boolean }[]) {
-  const s = spans.filter((x) => x.start != null && x.end != null && x.end > x.start).sort((a, b) => a.start - b.start);
+  const sorted = spans.filter((x) => x.start != null && x.end != null && x.end > x.start).sort((a, b) => a.start - b.start);
+  // překrývající se citace sloučit (jinak by se aktivní citace mohla ztratit); aktivní = kterákoli sloučená je aktivní
+  const merged: { start: number; end: number; active: boolean }[] = [];
+  for (const sp of sorted) {
+    const last = merged[merged.length - 1];
+    if (last && sp.start < last.end) {
+      last.end = Math.max(last.end, sp.end);
+      last.active = last.active || sp.active;
+    } else merged.push({ ...sp });
+  }
   const out: React.ReactNode[] = [];
   let pos = 0;
-  s.forEach((sp, i) => {
-    if (sp.start < pos) return; // překryv – přeskoč
+  merged.forEach((sp, i) => {
     out.push(text.slice(pos, sp.start));
     out.push(<mark key={i} className={sp.active ? "active" : ""} data-active={sp.active ? "1" : undefined}>{text.slice(sp.start, sp.end)}</mark>);
     pos = sp.end;
