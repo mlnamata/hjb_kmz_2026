@@ -1,117 +1,117 @@
-# RASPBERRY_PI.md – instrukce pro Claude běžícího na Raspberry Pi
+# RASPBERRY_PI.md – Raspberry Pi jako server PULZ (API + volitelně R.U.Ch. hub)
 
-> **Pro Clauda na RPi:** jsi „runner“ backendu. Na RPi se NEVYVÍJÍ. Kód přichází z `origin/main` (auto-update každé 2 min).
-> Tvůj cíl: API běží 24/7, má veřejnou HTTPS URL, kterou volá web na Vercelu. Postupuj krok po kroku a každý krok ověř.
-> Na konci nahlas uživateli: **veřejnou URL**, výstup `curl <URL>/health`, a jestli je nastavený ANTHROPIC_API_KEY (jen ano/ne, nikdy hodnotu).
+RPi je **runner**: běží na něm backend (FastAPI na portu 8000), který volá web na Vercelu přes veřejnou HTTPS URL
+(Cloudflare tunel). Kód se na RPi **nevyvíjí**. Každé 2 minuty se sám aktualizuje z `origin/main`, před restartem
+pustí testy a při rozbitém `main` zůstane na poslední funkční verzi. Všechny kroky instalace jsou ověřené
+(`setup.sh` a `doctor.sh` v čistém klonu, `update.sh` v sandboxu včetně rollbacku a ochrany živých změn pravidel).
 
-## 0. Předpoklady
-- Raspberry Pi 4/5 (doporučeno 8 GB), **64-bit** Raspberry Pi OS (Bookworm) nebo Ubuntu, internet (stačí odchozí – tunel je outbound).
-- Ověř: `uname -m` → `aarch64`; `python3 --version` → ≥ 3.11; volné místo `df -h ~` ≥ 2 GB.
+---
 
-## 1. Repo
-```bash
-cd ~ && git clone https://github.com/mlnamata/hjb_kmz_2026.git || (cd ~/hjb_kmz_2026 && git pull)
-cd ~/hjb_kmz_2026
+## A. Pro člověka – příprava RPi a spuštění Clauda (cca 15 min)
+1. **Hardware:** Raspberry Pi 4/5 (doporučeno 8 GB, stačí 4 GB), microSD ≥ 32 GB, originální zdroj, chlazení, Wi-Fi nebo kabel.
+2. **Systém:** v [Raspberry Pi Imager](https://www.raspberrypi.com/software/) zvol **Raspberry Pi OS (64-bit), Bookworm**.
+   V nastavení (⚙) vyplň hostname `pulz`, uživatele a heslo, Wi-Fi a **zapni SSH**. Nahraj na kartu a nabootuj.
+3. **Připoj se:** `ssh <uživatel>@pulz.local`
+4. **Nainstaluj git a Claude Code:**
+   ```bash
+   sudo apt-get update && sudo apt-get install -y git curl
+   curl -fsSL https://claude.ai/install.sh | bash      # nebo: npm install -g @anthropic-ai/claude-code (Node 18+)
+   exec $SHELL -l
+   ```
+5. **Repo a Claude:**
+   ```bash
+   git clone https://github.com/mlnamata/hjb_kmz_2026.git ~/hjb_kmz_2026 && cd ~/hjb_kmz_2026
+   claude                                              # při prvním spuštění se přihlas
+   ```
+6. **Vlož Claudovi prompt z části B.** Během práce po tobě může chtít:
+   - **sudo heslo:** na Raspberry Pi OS má první uživatel obvykle sudo bez hesla. Pokud se ptá na heslo, spusť
+     `bash deploy/rpi/setup.sh --tunnel` sám v terminálu a pak Claudovi napiš „hotovo, pokračuj kontrolou“;
+   - **jestli má RPi hostit i R.U.Ch. hub** (doporučeno na hackathon, viz `docs/13_RUCH.md`);
+   - **kód R.U.Ch. místnosti** (dej mu ho; do gitu ani do issue nikdy);
+   - **API klíč** (volitelný): **nepiš ho do chatu**, doplň ho sám přes `nano /etc/kmz.env` (řádek `ANTHROPIC_API_KEY=`).
+7. Claude ti na konci nahlásí **veřejnou URL API** a výsledek `doctor.sh`. URL nastav ve Vercelu
+   (`NEXT_PUBLIC_API_URL`, Redeploy) nebo ve webu přes ⚙. Zapiš ji do `docs/STATUS.md`.
+
+---
+
+## B. Prompt pro Claude na Raspberry Pi (zkopíruj celé)
+```
+Jsi G-RPi v týmu PULZ (Hack jak Brno 2026, výzva „Komplikace mezi řádky“). Jsi na Raspberry Pi v ~/hjb_kmz_2026.
+Tvůj úkol: připravit RPi k provozu jako server API (a případně R.U.Ch. hubu) a nahlásit výsledek. Postupuj přesně:
+
+1) Přečti RASPBERRY_PI.md (části B a C) a AGENTS.md §8. Ověř: uname -m (čekám aarch64), python3 --version (≥ 3.11),
+   df -h ~ (≥ 2 GB volno), ping na internet. Kdyby něco nesedělo, zastav se a řekni mi to.
+2) Zeptej se mě: „Má RPi hostit i R.U.Ch. hub?“ Podle odpovědi spusť
+   bash deploy/rpi/setup.sh --tunnel            (jen API)
+   bash deploy/rpi/setup.sh --tunnel --ruch-hub  (API + hub)
+   Když sudo chce heslo, nezkoušej ho obcházet: požádej mě, ať příkaz spustím sám, a pak pokračuj bodem 3.
+3) Spusť bash deploy/rpi/doctor.sh. Cíl: 0 FAIL. Každý FAIL oprav podle hlášky (journalctl -u <služba> -n 50,
+   systemctl status <služba>). První start API trvá 1–3 min, než prohlásíš chybu, počkej.
+   Kód aplikace NEOPRAVUJ (RPi je runner). Když je chyba v kódu, popiš ji a pošli mi výpis.
+4) Nahlas mi: veřejnou URL API (~/kmz_tunnel_url.txt), případně URL hubu (~/ruch_hub_url.txt),
+   výstup curl <URL>/health, souhrnný řádek doctor.sh a jestli je v /etc/kmz.env ANTHROPIC_API_KEY (jen ano/ne,
+   nikdy hodnotu). API klíč nikdy nevypisuj ani nečti nahlas.
+5) R.U.Ch.: ./scripts/ruch_setup.sh, zeptej se mě na kód místnosti (a URL hubu), pak
+   node .ruch/ruch.mjs join <KOD> --name G-RPi --hub <URL hubu>
+   node .ruch/ruch.mjs start "provoz RPi: API + tunel" --rules "RPi je runner, necommituju, kód neměním"
+   node .ruch/ruch.mjs say 1 "API: <URL> | doctor: <souhrn>"
+6) Pravidla: na RPi nic necommituj ani nepushuj. Tajemství (/etc/kmz.env, .ruch/, kód místnosti) nikam nevypisuj.
+   Pokud někdo změní pravidla přes PUT /config (30min změna), auto-update se pozastaví, dokud změnu necommitne
+   tým. Upozorni na to v R.U.Ch. (doctor.sh to hlásí jako WARN).
+7) Na konci session: node .ruch/ruch.mjs end "RPi v provozu: <URL>" a zůstaň připravený na „spusť doctor.sh“.
 ```
 
-## 2. Instalace + služby (jeden příkaz)
-```bash
-bash deploy/rpi/setup.sh
-```
-Co udělá: apt balíčky, `uv`/venv, `pip install -e backend[dev]`, **pytest**, `/etc/kmz.env` (z `.env.example`),
-systemd `kmz-api.service` (uvicorn :8000) + `kmz-update.timer` (git pull z main každé 2 min a restart API, když se změnil backend/config/data).
+---
 
-Ověření:
-```bash
-systemctl status kmz-api --no-pager | head -5
-curl -s localhost:8000/health        # {"ok":true,"version":"0.1.0","cases":500}
-curl -s localhost:8000/stats | head -c 300
-journalctl -u kmz-api -n 30 --no-pager   # při chybě
-```
-První start trvá déle (načítá 500 případů a počítá signály, na RPi zhruba 1–2 min). `curl` s retry počká.
+## C. Runbook (provoz)
 
-## 3. Tajemství (API klíč) – NIKDY do gitu
-```bash
-nano /etc/kmz.env     # doplň ANTHROPIC_API_KEY=...  (uživatel ti ho dá, nevypisuj ho do chatu ani logu)
-sudo systemctl restart kmz-api
-```
-Bez klíče API funguje dál (pravidlová metoda). LLM se používá jen pro ensemble/předpočítání.
+### C1. Co dělá `deploy/rpi/setup.sh` (idempotentní, jde pouštět opakovaně)
+| Krok | Co | Ověřeno |
+|---|---|---|
+| 0 | předletová kontrola: architektura, internet, místo | ✅ |
+| 1 | apt: python3, venv, git, curl, sqlite3 | ✅ |
+| 2 | `uv` (fallback pip) → `backend/.venv` + `pip install -e .[dev]` | ✅ |
+| 3 | `pytest -q -x` (main musí být zelený) | ✅ 24 passed |
+| 4 | `/etc/kmz.env` z `.env.example` (chmod 600, mimo git) | ✅ |
+| 5 | systemd: `kmz-api.service` + `kmz-update.timer` (2 min), sudoers jen pro restart API; bez systemd → nohup | ✅ (nohup cesta, jednotky `systemd-analyze verify` OK) |
+| 6 | volby `--tunnel` (cloudflared + `kmz-tunnel.service`), `--ruch-hub` (Node 22 + `ruch-hub` + `ruch-tunnel`), `--ollama` | ✅ skript tunelu (zachycení URL) |
+| 7 | `doctor.sh` – kontrola provozu | ✅ 12 PASS / 0 FAIL |
 
-## 4. Veřejná HTTPS URL (vyber JEDNU variantu)
+### C2. Služby a soubory
+| Služba / soubor | Účel |
+|---|---|
+| `kmz-api.service` | uvicorn `kmz.api:app` na :8000, env z `/etc/kmz.env`, Restart=always |
+| `kmz-update.timer` → `kmz-update.service` → `deploy/rpi/update.sh` | každé 2 min `origin/main` → testy → restart; při FAIL rollback; při živé změně `config/` pauza |
+| `kmz-tunnel.service` → `deploy/rpi/tunnel_service.sh 8000 ~/kmz_tunnel_url.txt` | veřejná URL API (Cloudflare quick tunnel; po restartu tunelu nová URL) |
+| `ruch-hub.service` (+ `ruch-tunnel.service` → `~/ruch_hub_url.txt`) | R.U.Ch. hub (`npx -y github:mlnamata/RUCh`, DB `~/.ruch/hub.db`, zálohy `~/.ruch/backups`) |
+| `/etc/kmz.env` | konfigurace + tajemství (API klíč); **bez komentářů na řádku s hodnotou** (systemd je nepodporuje) |
+| `data/kmz.sqlite` | revize lékařů (audit) – v `.gitignore`, auto-update ji nesmaže |
 
-**A) Cloudflare quick tunnel** – bez účtu, nejrychlejší (URL se mění po restartu tunelu):
-```bash
-bash deploy/rpi/tunnel.sh            # vypíše https://xxxx.trycloudflare.com  (Ctrl+C ukončí)
-# trvale jako služba:
-sed -e "s#__USER__#$(id -un)#g" deploy/rpi/kmz-tunnel.service | sudo tee /etc/systemd/system/kmz-tunnel.service
-sudo systemctl daemon-reload && sudo systemctl enable --now kmz-tunnel
-sleep 8 && cat ~/kmz_tunnel_url.txt
-```
-
-**B) Tailscale Funnel** – stabilní URL `https://<rpi>.<tailnet>.ts.net` (potřebuje Tailscale účet):
-```bash
-curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up            # přihlášení odkazem
-sudo tailscale funnel --bg 8000
-tailscale funnel status
-```
-
-Ověř zvenku: `curl -s https://<URL>/health`.
-
-## 5. Napojení webu (Vercel)
-- Ve Vercelu: Project → Settings → Environment Variables → `NEXT_PUBLIC_API_URL=https://<URL>` → Redeploy.
-- Rychlá změna bez redeploye: ve webu ikona ⚙ (Nastavení API) → vložit URL (uloží se v prohlížeči).
-- Zapiš URL do `docs/STATUS.md` (sekce Společné) – to udělá Claude C z laptopu, ne RPi (RPi necommituje).
-
-## 6. Provoz během hackathonu
+### C3. Běžné operace
 | Situace | Příkaz |
 |---|---|
-| Ruční update hned | `bash deploy/rpi/update.sh` |
+| Kontrola všeho | `bash deploy/rpi/doctor.sh` |
+| Update hned | `bash deploy/rpi/update.sh` |
 | Restart API | `sudo systemctl restart kmz-api` |
-| Logy | `journalctl -u kmz-api -f` |
-| Logy auto-update | `journalctl -u kmz-update -n 20 --no-pager` |
-| Změna pravidel bez gitu (nouze) | `curl -X PUT <URL>/config/rules -H 'content-type: application/json' -d '{"yaml": "..."}'` |
-| Revize lékařů (DB) | `sqlite3 ~/hjb_kmz_2026/data/kmz.sqlite 'select * from audit order by id desc limit 10'` |
+| Logy API / update / tunel | `journalctl -u kmz-api -f` · `journalctl -u kmz-update -n 20` · `journalctl -u kmz-tunnel -n 30` |
+| Veřejná URL | `cat ~/kmz_tunnel_url.txt` |
+| Revize lékařů | `sqlite3 data/kmz.sqlite 'select ts,case_id,action,grade,reason from audit order by id desc limit 10'` |
 | Záloha DB | `cp data/kmz.sqlite ~/kmz_backup_$(date +%H%M).sqlite` |
+| Stabilní URL místo quick tunelu | Tailscale Funnel: `curl -fsSL https://tailscale.com/install.sh \| sh && sudo tailscale up && sudo tailscale funnel --bg 8000` |
 
-`git reset --hard` v update.sh nemaže `data/kmz.sqlite` (je v .gitignore), revize lékařů přežijí.
+### C4. „30min změna od klinika“ na živém RPi
+1. Změna přes web/API (`PUT /config/rules`) platí okamžitě. `update.sh` ji **nepřepíše**: když se lokální
+   `config/` liší od `origin/main`, auto-update se pozastaví (`doctor.sh` hlásí WARN).
+2. Tým (B) commitne stejnou změnu do `main` (`config/cdc_rules.yaml`). Pak se auto-update sám obnoví.
+3. Alternativa: změnu udělat rovnou v gitu (`./scripts/sync.sh`) a RPi si ji do 2 minut stáhne.
 
-## 7. Volitelně: lokální LLM (data neopustí nemocnici)
-RPi 5 / 8 GB zvládne malý model pomalu (pár tokenů/s), takže jen pro ukázku jednoho případu, ne pro 500.
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-ollama pull qwen2.5:3b
-echo -e "KMZ_LLM_PROVIDER=ollama\nOLLAMA_MODEL=qwen2.5:3b" | sudo tee -a /etc/kmz.env
-```
+### C5. Volitelně: lokální LLM (ukázka „data neopustí nemocnici“)
+`bash deploy/rpi/setup.sh --ollama` (model `qwen2.5:3b`; RPi zvládne jen pár tokenů/s, takže je to ukázka na 1 případu, ne na 500).
+Pro skutečné on-prem nasazení viz `docs/12_ON_PREMISE.md` (GPU server + vLLM).
 
-## 8. Troubleshooting
-- `pytest` padá → `git log -1` (rozbitý main?) → napiš týmu, ať opraví. API mezitím poběží na posledním dobrém commitu,
-  pokud ho restartuješ po `git checkout <dobrý-hash>`.
-- Port 8000 obsazený → `sudo lsof -i :8000`.
-- Pomalé načítání → `htop`; Claude C dodá cache predikcí.
-- Časté odpojování Wi-Fi na hackathonu → tunel se sám obnoví (Restart=always), u varianty A se ale změní URL.
-
-## 9. R.U.Ch. hub na RPi (koordinace agentů – jen pokud to tým zvolí, KMZ-032/072)
-Všichni agenti na všech počítačích se připojují do jedné R.U.Ch. místnosti ([docs/13_RUCH.md](docs/13_RUCH.md)).
-Lokální hub je vidět jen z jednoho počítače, proto ho tu spustíme a vystavíme tunelem.
-```bash
-# Node 22.13+ (hub potřebuje node:sqlite)
-node -v || true
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs
-mkdir -p ~/.ruch/backups
-for f in ruch-hub.service ruch-tunnel.service; do
-  sed -e "s#__USER__#$(id -un)#g" deploy/rpi/$f | sudo tee /etc/systemd/system/$f >/dev/null; done
-sudo systemctl daemon-reload && sudo systemctl enable --now ruch-hub ruch-tunnel
-sleep 15 && cat ~/ruch_hub_url.txt            # https://xxxx.trycloudflare.com = adresa hubu
-echo "RUCH_PUBLIC_URL=$(cat ~/ruch_hub_url.txt)" | sudo tee /etc/ruch.env && sudo systemctl restart ruch-hub
-curl -s "$(cat ~/ruch_hub_url.txt)" | head -c 200
-```
-Adresu hubu nahlas člověku. **Místnost zakládá člověk** (owner link je jen jeho), kód pro agenty se posílá soukromě.
-Změní-li se URL tunelu (restart), agenti použijí `--hub <nová URL>`; místnosti zůstávají v `~/.ruch/hub.db`.
-
-## 10. Připojení Clauda na RPi do R.U.Ch.
-```bash
-./scripts/ruch_setup.sh
-node .ruch/ruch.mjs join <KOD> --name G-RPi --hub <URL hubu>
-node .ruch/ruch.mjs start "provoz RPi: API + tunel + hub" --rules "RPi je jen runner, necommituju"
-```
+### C6. Troubleshooting
+- **API neodpovídá:** první start trvá 1–3 min (500 případů). Pak `journalctl -u kmz-api -n 50`.
+- **doctor: „repo ≠ origin/main“:** buď je pauza kvůli živé změně `config/` (C4), nebo nový `main` neprošel testy
+  (`journalctl -u kmz-update -n 20`, `/tmp/kmz-update-tests.log`) a RPi zůstává na funkční verzi. Ozvi se týmu.
+- **Tunel nemá URL:** `journalctl -u kmz-tunnel -n 30`; Wi-Fi na hackathonu může blokovat. Pak zkus Tailscale (C3) nebo hotspot z telefonu.
+- **Málo paměti / pomalé:** `free -h`, `htop`; cache predikcí řeší úkol KMZ-031 (#19).

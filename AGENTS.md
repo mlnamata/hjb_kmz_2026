@@ -118,4 +118,5 @@ V testech žádná síťová volání.
 ## 10. Dokumenty
 `ZADANI.md` · `TASKS.md` · `zadani/*` · `docs/00_ZADANI` (kritéria poroty) · `01_RESERSE` · `02_STRATEGIE` · `04_DATA` ·
 `05_CDC_PRAVIDLA` · `06_FHIR` · `07_PREZENTACE` · `08_HARMONOGRAM` · `09_ZMENA_30MIN` · `10_SKILLS` · `11_OTAZKY_MENTOR` ·
-`12_ON_PREMISE` · `13_RUCH` · `14_INTEROP_MDTCORE` · `STATUS`
+`12_ON_PREMISE` · `13_RUCH` · `14_INTEROP_MDTCORE` · `15_PLAN_IMPLEMENTACE` · `16_AUDIT_A_REVIEW` ·
+`17_UKOLY_PODKLAD` · `18_PREHLED_V_BODECH` · `19_OVERENI` · `STATUS` · **RPi: `RASPBERRY_PI.md`** (A = člověk, B = prompt pro Clauda, C = runbook)

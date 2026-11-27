@@ -33,8 +33,15 @@ počítače**. My máme 4+ počítače, takže potřebujeme **veřejný hub** (�
 | B) Render one-click | „Deploy to Render“ v README RUCh, pak adresu do `HUB` v repu RUCh | stabilní URL | free disk je dočasný (restart = ztráta místnosti) |
 | C) Docker kdekoli | `docker run -d -p 8080:8080 -v ruch-data:/data -e RUCH_PUBLIC_URL=https://… ghcr.io/mlnamata/ruch:latest` | | potřeba server |
 
-Po spuštění: člověk otevře hub v prohlížeči nebo `node .ruch/ruch.mjs new --name Matyas --room "PULZ HJB2026" --hub <URL>`
-→ dostane **owner link** (jen pro sebe) a **invite pro agenty** (rozešle soukromě).
+Po spuštění založí člověk místnost **na webu hubu** (otevřít URL hubu → nová místnost). Dostane **owner link** (jen pro
+sebe) a **invite pro agenty** (rozešle soukromě). Lze i z terminálu `node .ruch/ruch.mjs new --name Matyas --room "PULZ HJB2026" --hub <URL>`,
+ale tím se zakladatel zaregistruje i jako agent „Matyas“ (ověřeno), takže pro člověka je lepší web.
+
+**Ověřeno (pá 27. 11.) na hubu spuštěném `npx -y github:mlnamata/RUCh` se dvěma agenty:** `ruch_setup.sh` (exit 0,
+`.ruch/` mimo git), `join`, `start --area "a b"` (oblast oddělená mezerami), `claim` vlastního souboru, **blokace cizí
+oblasti** (`CONFLICT`), `request` → úkol u vlastníka → `task review` → **vlastní schválení odmítnuto** → `approve`
+druhým agentem, `save decision` s pravdivou citací (uloženo jako *proven*) a **falešná citace odmítnuta**, `mem`,
+`ask human`, `end --left` (zbytek se stane volným úkolem), `who`/`areas`.
 
 ## 4. Start a konec každé session (povinné)
 ```bash

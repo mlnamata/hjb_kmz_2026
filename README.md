@@ -39,8 +39,10 @@ docs/             strategie, rešerše, tým, data, pravidla, FHIR, prezentace, 
 - **[AGENTS.md](AGENTS.md)** – pravidla pro všechny agenty (CLAUDE.md ho importuje): **R.U.Ch. a `gh` povinně**, push na main
 - **[docs/13_RUCH.md](docs/13_RUCH.md)** – koordinace agentů přes [R.U.Ch.](https://github.com/mlnamata/RUCh)
 - **[docs/14_INTEROP_MDTCORE.md](docs/14_INTEROP_MDTCORE.md)** – kompatibilita s [MDTcore](https://github.com/Plokar/Rakhaton2026) (FHIR/IRIS, Evidence ID, kontrakt `kmz-mdtcore/1`)
+- **[docs/18_PREHLED_V_BODECH.md](docs/18_PREHLED_V_BODECH.md)** – co musíme mít a jak to funguje (v bodech)
+- **[docs/19_OVERENI.md](docs/19_OVERENI.md)** – co je ověřené spuštěním a co ne
 - **[docs/03_TYM_4_CLAUDE.md](docs/03_TYM_4_CLAUDE.md)** – kdo je kdo
 - **[docs/STATUS.md](docs/STATUS.md)** – kdo na čem dělá
-- **[RASPBERRY_PI.md](RASPBERRY_PI.md)** – nasazení backendu
+- **[RASPBERRY_PI.md](RASPBERRY_PI.md)** – Raspberry Pi: A = co udělá člověk, **B = prompt pro Clauda na RPi**, C = runbook
 - **[docs/02_STRATEGIE.md](docs/02_STRATEGIE.md)** – jak vyhrát
 - **[docs/11_OTAZKY_MENTOR.md](docs/11_OTAZKY_MENTOR.md)** – otázky + odpovědi klinika

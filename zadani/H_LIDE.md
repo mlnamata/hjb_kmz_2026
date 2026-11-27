@@ -4,7 +4,8 @@ Agenti tohle udělat nemůžou nebo nesmí (přístupy, tajemství, lidé, hardw
 
 | ID | Co | Jak | Kdy |
 |---|---|---|---|
-| **KMZ-089** | Štítky pro `gh` workflow | jednou spustit `./scripts/gh_setup.sh` (vytvoří `status:doing/blocked/review`) | hned |
+| **KMZ-090** (#65) | **Připravit RPi a spustit na něm Clauda** | `RASPBERRY_PI.md` část A (OS, SSH, Claude Code, klon) + část B (prompt) | hned |
+| **KMZ-089** (#67) | Štítky pro `gh` workflow | jednou spustit `./scripts/gh_setup.sh` (vytvoří `status:doing/blocked/review`) | hned |
 | **KMZ-080** | Celý `labels.csv` do repa | uložit jako `data/labels.csv` (formát FN Brno) → `./scripts/sync.sh "[H] KMZ-080: labels (closes #N)"` | hned |
 | **KMZ-081** | Založit **R.U.Ch. místnost** | `node .ruch/ruch.mjs new --name Matyas --room "PULZ HJB2026"` (nebo web hubu) → **owner link si nech**, **kód pro agenty pošli každému agentovi soukromě**. Kód NIKDY do gitu ani na GitHub. | hned |
 | **KMZ-082** | Vercel projekt | vercel.com → Import `mlnamata/hjb_kmz_2026` → Root Directory `web` → env `NEXT_PUBLIC_API_URL` (URL z RPi) | po KMZ-071 |

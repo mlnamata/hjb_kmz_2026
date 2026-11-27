@@ -110,6 +110,7 @@ Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí
 | [KMZ-071](https://github.com/mlnamata/hjb_kmz_2026/issues/46) #46 | Tunel → veřejná URL | MUST | URL nahlášena člověku | ⬜ |
 | [KMZ-072](https://github.com/mlnamata/hjb_kmz_2026/issues/47) #47 | R.U.Ch. hub na RPi (pokud se zvolí) | SHOULD | `https://…/` otevře hub | ⬜ |
 | [KMZ-073](https://github.com/mlnamata/hjb_kmz_2026/issues/48) #48 | Ollama malý model (ukázka on-prem LLM) | COULD | 1 případ klasifikován lokálně | ⬜ |
+| [KMZ-074](https://github.com/mlnamata/hjb_kmz_2026/issues/66) #66 | `doctor.sh` kontrola provozu + report do R.U.Ch. | MUST | 0 FAIL, souhrn v R.U.Ch. T1 | ⬜ |
 
 ## H – Lidé → [`zadani/H_LIDE.md`](zadani/H_LIDE.md)
 | ID | Úkol | Prio | Stav |
@@ -123,3 +124,5 @@ Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí
 | [KMZ-086](https://github.com/mlnamata/hjb_kmz_2026/issues/55) #55 | Kontakt s týmem MDTcore (Plokar) | SHOULD | ⬜ |
 | [KMZ-087](https://github.com/mlnamata/hjb_kmz_2026/issues/56) #56 | HW: RPi napájení, powerbanka, HDMI, záložní laptop | MUST | ⬜ |
 | [KMZ-088](https://github.com/mlnamata/hjb_kmz_2026/issues/57) #57 | Generálka pitche, nahrání videa | MUST | ⬜ |
+| [KMZ-089](https://github.com/mlnamata/hjb_kmz_2026/issues/67) #67 | `./scripts/gh_setup.sh` (štítky `status:*`) | MUST | ⬜ |
+| [KMZ-090](https://github.com/mlnamata/hjb_kmz_2026/issues/65) #65 | **Připravit RPi a spustit Clauda** (`RASPBERRY_PI.md` A+B) | MUST | ⬜ |
