@@ -15,7 +15,7 @@ Co a proč stavíme: [`ZADANI.md`](ZADANI.md). Tvoje práce: [`zadani/`](zadani/
 | Nástroj | Proč | Instalace / ověření |
 |---|---|---|
 | **R.U.Ch.** (koordinace agentů) | areas, zámky souborů, requesty, review, sdílená paměť, takeover | [`docs/13_RUCH.md`](docs/13_RUCH.md) · `node .ruch/ruch.mjs help` |
-| **GitHub CLI `gh`** | úkoly = Issues (`role:X`, `prio:X`, `status:doing`) | `gh auth status` · `gh issue list --label role:A` |
+| **GitHub CLI `gh`** | úkoly = Issues (`role:X`, `prio:X`, `status:doing`) | `gh auth status` · `./scripts/gh_setup.sh` (jednou) · `gh issue list --label role:A` |
 | git + `./scripts/sync.sh` | push na `main` bez konfliktů | `git --version` |
 | Python 3.11+ / Node 22.13+ | backend / web + R.U.Ch. klient | `python3 -V`, `node -v` |
 | graphify (doporučeno) | orientace v kódu, dopad změn (stejně jako MDTcore T-356) | `uv tool install graphifyy && graphify update .` |
