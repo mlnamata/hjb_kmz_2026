@@ -9,6 +9,13 @@ pracuj → `./scripts/sync.sh "[X] KMZ-0xx: … (closes #N)"` → R.U.Ch. `task 
 Stav ve sloupci níže aktualizuj jen u milníků (issue je primární).
 Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí zadání v [`zadani/`](zadani/README.md).
 
+## ⚡ Review so 28. 11. – pořadí na sobotu (detail: [`docs/16_AUDIT_A_REVIEW.md`](docs/16_AUDIT_A_REVIEW.md) kap. 4)
+1. **KMZ-080 #49** nahrát `data/labels.csv` (blokuje #1, #10, CI gate) → 2. **KMZ-028 #58** `between_lines` I/II + replay bez pokut →
+3. **KMZ-021 #11** předstih proti času zásahu → 4. **KMZ-029 #59** strom po komplikacích → 5. **KMZ-038 #61** náhled změny pravidla →
+6. **KMZ-019 #63** LLM jako extraktor faktů → 7. vizuální pruhy pod EKG.
+**Škrtnuto / odloženo:** conformal triáž, „DRG Guard“, KMZ-043 #28 (přehled oddělení), KMZ-061 #41 (IRIS – do potvrzení bonusu).
+**V pitchi neříkat:** „zaručené pokrytí“, „pod 0,5 s“ (naměřeno 10,2 s), částky CZ-DRG, neměřený čas lokálního LLM.
+
 ## Hotovo (základ)
 | ID | Úkol | Role | Stav |
 |---|---|---|---|
@@ -33,6 +40,7 @@ Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí
 | [KMZ-016](https://github.com/mlnamata/hjb_kmz_2026/issues/7) #7 | Ensemble predikce všech 500 | SHOULD | 012/013 | `data/processed/predictions_ensemble.jsonl` | ⬜ |
 | [KMZ-017](https://github.com/mlnamata/hjb_kmz_2026/issues/8) #8 | Q&A nad případem s citacemi | COULD | 014 | endpoint + odpovědi jen s ověřenými citacemi | ⬜ |
 | [KMZ-018](https://github.com/mlnamata/hjb_kmz_2026/issues/9) #9 | Prompt-injection test klinického textu | SHOULD | 012 | 3 útoky, výsledek v `results/security_llm.md` | ⬜ |
+| [KMZ-019](https://github.com/mlnamata/hjb_kmz_2026/issues/63) #63 | **LLM jako extraktor faktů** (dva čtenáři, jeden rozhodčí) | SHOULD | 029 | LLM vrací jen fakta, stupeň počítá strom, neshoda faktu → fronta | ⬜ |
 
 ## B – Klinická logika → [`zadani/B_KLINICKA_LOGIKA.md`](zadani/B_KLINICKA_LOGIKA.md)
 | ID | Úkol | Prio | Závisí na | DoD | Stav |
@@ -45,6 +53,8 @@ Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí
 | [KMZ-025](https://github.com/mlnamata/hjb_kmz_2026/issues/15) #15 | Generálka 30min změny (3 simulované změny) | MUST | – | každá < 15 min, zapsáno v `docs/09` | ⬜ |
 | [KMZ-026](https://github.com/mlnamata/hjb_kmz_2026/issues/16) #16 | `fhir_input.py`: MDTcore Bundle → Case | COULD | 060 | test na syntetickém bundlu | ⬜ |
 | [KMZ-027](https://github.com/mlnamata/hjb_kmz_2026/issues/17) #17 | Rehospitalizace do D+30 | COULD | – | parser + pravidla + test | ⬜ |
+| [KMZ-028](https://github.com/mlnamata/hjb_kmz_2026/issues/58) #58 | **Fix `between_lines` I–II + bez pokut v replayi** | MUST | – | bez zprávy > 0,73, SYN-0010 replay 120 h → II | ⬜ |
+| [KMZ-029](https://github.com/mlnamata/hjb_kmz_2026/issues/59) #59 | Rozhodovací strom CDC **po komplikacích** + tabulka kontrafaktů | SHOULD | – | uzly + kontrafakty v kontraktu, test na 500 | ⬜ |
 
 ## C – Backend, RPi, provoz → [`zadani/C_BACKEND_RPI.md`](zadani/C_BACKEND_RPI.md)
 | ID | Úkol | Prio | Závisí na | DoD | Stav |
@@ -56,6 +66,9 @@ Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí
 | [KMZ-034](https://github.com/mlnamata/hjb_kmz_2026/issues/22) #22 | Bezpečnost před demem: CORS, token na `PUT /config`, ship-check | MUST | – | skill `securitymaxxing:ship-check` bez blockerů | ⬜ |
 | [KMZ-035](https://github.com/mlnamata/hjb_kmz_2026/issues/23) #23 | Zálohy: `backup.sh` každé 2 h + záloha SQLite | MUST | – | branche `backup/*` existují | ⬜ |
 | [KMZ-036](https://github.com/mlnamata/hjb_kmz_2026/issues/24) #24 | `docker-compose` pro on-prem (core + ollama + web) | SHOULD | – | `docker compose up` funguje, popsáno v docs/12 | ⬜ |
+| [KMZ-037](https://github.com/mlnamata/hjb_kmz_2026/issues/60) #60 | API přepnutí uzlu → přepočet + stejná revize jako ReviewPanel | SHOULD | 029 | `POST /cases/{id}/nodes` + test | ⬜ |
+| [KMZ-038](https://github.com/mlnamata/hjb_kmz_2026/issues/61) #61 | **Náhled změny pravidla** (1 rozhodnutí = 21 případů) | MUST | – | `POST /config/rules/preview`, jen dotčené případy | ⬜ |
+| [KMZ-039](https://github.com/mlnamata/hjb_kmz_2026/issues/62) #62 | Přepínač „zakryj propouštěcí zprávu“ | SHOULD | 028 | `?hide_discharge=1` + UI | ⬜ |
 
 ## D – Web a UX → [`zadani/D_WEB_UX.md`](zadani/D_WEB_UX.md)
 | ID | Úkol | Prio | Závisí na | DoD | Stav |
@@ -69,6 +82,7 @@ Měň jen řádky svých úkolů (konflikty). Detail každého úkolu = dílčí
 | [KMZ-046](https://github.com/mlnamata/hjb_kmz_2026/issues/31) #31 | Přepínač alertů v UI („alert jde vypnout“) | MUST | – | viditelný stav + vypnutí přes API config | ⬜ |
 | [KMZ-047](https://github.com/mlnamata/hjb_kmz_2026/issues/32) #32 | Upload XML v UI | COULD | – | nahraný případ se objeví ve frontě | ⬜ |
 | [KMZ-048](https://github.com/mlnamata/hjb_kmz_2026/issues/33) #33 | Mobil/360 px + klávesnice | SHOULD | – | Playwright screenshoty 390 px bez přetečení | ⬜ |
+| [KMZ-049](https://github.com/mlnamata/hjb_kmz_2026/issues/64) #64 | Interaktivní strom po komplikacích (nahrazuje Ladder) | SHOULD | 029, 037 | 1 klik, kontrafakty z backendu | ⬜ |
 
 ## E – Pitch → [`zadani/E_PITCH.md`](zadani/E_PITCH.md)
 | ID | Úkol | Prio | Závisí na | DoD | Stav |
