@@ -1,0 +1,501 @@
+case_id,grade,confidence,needs_review,complications
+SYN-0001,I,0.9,0,"D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0002,IVa,0.9,0,D+6 Akutní renální selhání (CVVHDF) [IVa]
+SYN-0003,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0004,IIIa,0.9,0,D+7 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0005,0,0.95,0,
+SYN-0006,0,0.95,0,
+SYN-0007,0,0.95,0,
+SYN-0008,V,0.9,0,"D+4 Pankreatická píštěl grade C, septický šok, MODS [IVb] | D+9 Povrchová infekce rány – ATB [II] | D+20 Úmrtí pacienta [V]"
+SYN-0009,I,0.7,1,D+3 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0010,IIIb,0.9,0,D+2 Paroxysmus fibrilace síní – amiodaron [II] | D+6 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0011,0,0.95,0,
+SYN-0012,0,0.95,0,
+SYN-0013,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0014,0,0.75,1,D+3 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0015,0,0.95,0,
+SYN-0016,0,0.95,0,
+SYN-0017,0,0.95,0,
+SYN-0018,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0019,IIIa,0.9,0,D+6 Uroinfekce – ATB [II] | D+8 Fluidothorax – hrudní drenáž [IIIa]
+SYN-0020,0,0.95,0,
+SYN-0021,II,0.9,0,D+2 Paroxysmus fibrilace síní – amiodaron [II] | D+3 Hypokalémie – substituce iontů [I]
+SYN-0022,0,0.95,0,
+SYN-0023,0,0.95,0,
+SYN-0024,0,0.95,0,
+SYN-0025,IVa,0.9,0,D+4 Uroinfekce – ATB [II] | D+7 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0026,0,0.95,0,
+SYN-0027,0,0.95,0,
+SYN-0028,I,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0029,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0030,IIIa,0.9,0,D+3 Biochemický únik z drénu bez klinického dopadu [0] | D+6 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0031,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0032,0,0.95,0,
+SYN-0033,II,0.9,0,D+2 Anemizace – transfuze [II]
+SYN-0034,0,0.95,0,
+SYN-0035,0,0.95,0,
+SYN-0036,IIIb,0.9,0,D+1 Pooperační krvácení – relaparotomie [IIIb]
+SYN-0037,0,0.95,0,
+SYN-0038,0,0.95,0,
+SYN-0039,0,0.95,0,
+SYN-0040,II,0.9,0,D+6 Kolitida C. difficile – vankomycin [II]
+SYN-0041,IIIa,0.9,0,D+7 Absces – CT navigovaná perkutánní drenáž [IIIa] | D+8 Uroinfekce – ATB [II]
+SYN-0042,II,0.9,0,D+4 Prolongovaný paralytický ileus – konzervativně [I] | D+9 Povrchová infekce rány – ATB [II]
+SYN-0043,0,0.95,0,
+SYN-0044,0,0.95,0,
+SYN-0045,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0046,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0047,IVa,0.9,0,D+5 Respirační selhání při pneumonii (UPV) [IVa] | D+8 Povrchová infekce rány – ATB [II]
+SYN-0048,0,0.95,0,
+SYN-0049,0,0.95,0,
+SYN-0050,IVb,0.9,0,D+7 Pankreatická píštěl grade C se septickým šokem a MODS [IVb]
+SYN-0051,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0052,0,0.95,0,
+SYN-0053,0,0.95,0,
+SYN-0054,II,0.9,0,D+3 Pneumonie – ATB [II] | D+3 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0055,II,0.9,0,D+2 Anemizace – transfuze [II] | D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0056,0,0.95,0,
+SYN-0057,0,0.95,0,
+SYN-0058,0,0.95,0,
+SYN-0059,IVa,0.9,0,D+2 Akutní renální selhání (CVVHDF) [IVa]
+SYN-0060,0,0.95,0,
+SYN-0061,IIIb,0.9,0,D+7 Dehiscence laparotomie – resutura v CA [IIIb] | D+8 Uroinfekce – ATB [II]
+SYN-0062,II,0.9,0,D+3 Pankreatická píštěl grade B [II] | D+3 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0063,II,0.9,0,D+1 Anemizace – transfuze [II] | D+3 Hypokalémie – substituce iontů [I]
+SYN-0064,0,0.95,0,
+SYN-0065,II,0.9,0,D+3 Biochemický únik z drénu bez klinického dopadu [0] | D+5 Povrchová infekce rány – ATB [II]
+SYN-0066,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0067,0,0.95,0,
+SYN-0068,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0069,IVb,0.9,0,"D+4 Nauzea a zvracení – NGS, antiemetika [I] | D+9 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0070,0,0.95,0,
+SYN-0071,0,0.95,0,
+SYN-0072,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0073,0,0.95,0,
+SYN-0074,0,0.95,0,
+SYN-0075,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0076,0,0.95,0,
+SYN-0077,0,0.95,0,
+SYN-0078,IIIb,0.9,0,D+7 Dehiscence laparotomie – resutura v CA [IIIb]
+SYN-0079,0,0.95,0,
+SYN-0080,0,0.95,0,
+SYN-0081,0,0.95,0,
+SYN-0082,II,0.9,0,D+9 Kolitida C. difficile – vankomycin [II]
+SYN-0083,II,0.9,0,D+4 Pankreatická píštěl grade B [II]
+SYN-0084,0,0.95,0,
+SYN-0085,0,0.95,0,
+SYN-0086,0,0.95,0,
+SYN-0087,0,0.95,0,
+SYN-0088,IIIb,0.9,0,D+8 Pooperační krvácení – relaparotomie [IIIb] | D+8 Povrchová infekce rány – ATB [II]
+SYN-0089,IIIa,0.9,0,D+4 Fluidothorax – hrudní drenáž [IIIa]
+SYN-0090,I,0.9,0,D+3 Přechodné subfebrilie bez fokusu [I]
+SYN-0091,II,0.9,0,D+3 Anemizace – transfuze [II] | D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0092,II,0.9,0,D+4 Pankreatická píštěl grade B [II] | D+7 Serom laparotomie – převazy [I]
+SYN-0093,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0094,IIIa,0.9,0,D+6 Fluidothorax – hrudní drenáž [IIIa]
+SYN-0095,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0096,0,0.95,0,
+SYN-0097,0,0.95,0,
+SYN-0098,IIIa,0.7,1,D+2 Krvácení do GIT z anastomózy – endoskopická hemostáza [IIIa]
+SYN-0099,I,0.9,0,D+5 Přechodné subfebrilie bez fokusu [I]
+SYN-0100,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0101,IVa,0.9,0,D+4 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0102,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0103,0,0.95,0,
+SYN-0104,IIIa,0.9,0,D+6 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0105,0,0.75,1,D+3 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0106,II,0.9,0,D+6 Kolitida C. difficile – vankomycin [II] | D+6 Serom laparotomie – převazy [I]
+SYN-0107,0,0.95,0,
+SYN-0108,IVa,0.9,0,D+5 Respirační selhání při pneumonii (UPV) [IVa] | D+5 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0109,0,0.95,0,
+SYN-0110,IIIa,0.9,0,"D+11 Sentinel bleeding, pseudoaneurysma – embolizace [IIIa]"
+SYN-0111,0,0.95,0,
+SYN-0112,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0113,I,0.9,0,"D+4 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0114,II,0.9,0,"D+3 Pneumonie – ATB [II] | D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0115,0,0.95,0,
+SYN-0116,0,0.95,0,
+SYN-0117,I,0.9,0,D+2 Hypokalémie – substituce iontů [I]
+SYN-0118,0,0.95,0,
+SYN-0119,0,0.95,0,
+SYN-0120,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0121,0,0.95,0,
+SYN-0122,0,0.95,0,
+SYN-0123,0,0.95,0,
+SYN-0124,II,0.9,0,D+6 Kolitida C. difficile – vankomycin [II]
+SYN-0125,0,0.95,0,
+SYN-0126,0,0.95,0,
+SYN-0127,0,0.95,0,
+SYN-0128,II,0.9,0,D+7 Povrchová infekce rány – ATB [II]
+SYN-0129,0,0.95,0,
+SYN-0130,I,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0131,II,0.9,0,D+2 Paroxysmus fibrilace síní – amiodaron [II] | D+2 Přechodné subfebrilie bez fokusu [I]
+SYN-0132,0,0.95,0,
+SYN-0133,IVb,0.9,0,"D+5 Prolongovaný paralytický ileus – konzervativně [I] | D+9 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0134,0,0.95,0,
+SYN-0135,I,0.9,0,D+2 Hypokalémie – substituce iontů [I]
+SYN-0136,0,0.95,0,
+SYN-0137,V,0.9,0,"D+4 Pankreatická píštěl grade C, septický šok, MODS [IVb] | D+13 Úmrtí pacienta [V]"
+SYN-0138,I,0.9,0,D+2 Přechodné subfebrilie bez fokusu [I]
+SYN-0139,0,0.95,0,
+SYN-0140,0,0.95,0,
+SYN-0141,0,0.95,0,
+SYN-0142,0,0.95,0,
+SYN-0143,0,0.95,0,
+SYN-0144,0,0.95,0,
+SYN-0145,0,0.95,0,
+SYN-0146,0,0.95,0,
+SYN-0147,II,0.9,0,D+4 Biochemický únik z drénu bez klinického dopadu [0] | D+5 Porucha evakuace žaludku (DGE) grade B [II]
+SYN-0148,I,0.9,0,D+4 Hypokalémie – substituce iontů [I]
+SYN-0149,0,0.95,0,
+SYN-0150,IIIa,0.9,0,D+5 Biliární leak z HJA – PTD [IIIa] | D+5 Paroxysmus fibrilace síní – amiodaron [II]
+SYN-0151,IIIa,0.9,0,D+5 Absces – CT navigovaná perkutánní drenáž [IIIa] | D+7 Uroinfekce – ATB [II]
+SYN-0152,IIIa,0.9,0,D+7 Biliární leak z HJA – PTD [IIIa]
+SYN-0153,0,0.95,0,
+SYN-0154,0,0.95,0,
+SYN-0155,0,0.95,0,
+SYN-0156,0,0.95,0,
+SYN-0157,I,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0158,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0159,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0160,0,0.95,0,
+SYN-0161,I,0.9,0,"D+3 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0162,0,0.95,0,
+SYN-0163,0,0.95,0,
+SYN-0164,II,0.9,0,D+5 Prolongovaný paralytický ileus – konzervativně [I] | D+6 Porucha evakuace žaludku (DGE) grade B [II]
+SYN-0165,II,0.9,0,D+7 Porucha evakuace žaludku (DGE) grade B [II]
+SYN-0166,I,0.9,0,D+4 Hypokalémie – substituce iontů [I]
+SYN-0167,0,0.95,0,
+SYN-0168,0,0.95,0,
+SYN-0169,0,0.95,0,
+SYN-0170,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0171,II,0.9,0,D+6 Uroinfekce – ATB [II]
+SYN-0172,0,0.95,0,
+SYN-0173,0,0.95,0,
+SYN-0174,0,0.95,0,
+SYN-0175,0,0.95,0,
+SYN-0176,IVa,0.9,0,D+5 Prolongovaný paralytický ileus – konzervativně [I] | D+6 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0177,0,0.95,0,
+SYN-0178,0,0.95,0,
+SYN-0179,I,0.7,1,D+3 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0180,0,0.95,0,
+SYN-0181,0,0.95,0,
+SYN-0182,0,0.95,0,
+SYN-0183,I,0.9,0,D+3 Hypokalémie – substituce iontů [I]
+SYN-0184,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0185,0,0.95,0,
+SYN-0186,0,0.95,0,
+SYN-0187,IIIa,0.9,0,D+5 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0188,0,0.95,0,
+SYN-0189,0,0.95,0,
+SYN-0190,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0191,0,0.95,0,
+SYN-0192,0,0.95,0,
+SYN-0193,0,0.95,0,
+SYN-0194,0,0.95,0,
+SYN-0195,IIIb,0.9,0,D+5 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0196,IIIa,0.9,0,D+2 Hypokalémie – substituce iontů [I] | D+7 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0197,IIIa,0.9,0,D+6 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0198,0,0.95,0,
+SYN-0199,0,0.95,0,
+SYN-0200,0,0.95,0,
+SYN-0201,0,0.95,0,
+SYN-0202,0,0.95,0,
+SYN-0203,0,0.95,0,
+SYN-0204,0,0.95,0,
+SYN-0205,0,0.95,0,
+SYN-0206,0,0.95,0,
+SYN-0207,IIIa,0.9,0,D+6 Porucha evakuace žaludku (DGE) grade B [II] | D+7 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0208,0,0.95,0,
+SYN-0209,0,0.95,0,
+SYN-0210,II,0.9,0,D+3 Pneumonie – ATB [II] | D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0211,0,0.95,0,
+SYN-0212,0,0.95,0,
+SYN-0213,0,0.95,0,
+SYN-0214,0,0.95,0,
+SYN-0215,IIIa,0.9,0,D+7 Serom laparotomie – převazy [I] | D+8 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0216,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0217,II,0.9,0,D+1 Anemizace – transfuze [II] | D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0218,0,0.95,0,
+SYN-0219,II,0.9,0,"D+4 Nauzea a zvracení – NGS, antiemetika [I] | D+5 Porucha evakuace žaludku (DGE) grade B [II]"
+SYN-0220,0,0.95,0,
+SYN-0221,0,0.95,0,
+SYN-0222,0,0.95,0,
+SYN-0223,I,0.9,0,D+3 Přechodné subfebrilie bez fokusu [I]
+SYN-0224,0,0.95,0,
+SYN-0225,IVa,0.9,0,D+2 Akutní renální selhání (CVVHDF) [IVa]
+SYN-0226,I,0.9,0,D+4 Přechodné subfebrilie bez fokusu [I]
+SYN-0227,I,0.9,0,D+5 Přechodné subfebrilie bez fokusu [I]
+SYN-0228,IIIa,0.9,0,D+6 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0229,0,0.95,0,
+SYN-0230,IIIb,0.9,0,D+7 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0231,0,0.75,1,D+3 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0232,0,0.95,0,
+SYN-0233,IIIb,0.9,0,D+10 Mechanický ileus z adhezí – relaparotomie [IIIb]
+SYN-0234,IIIb,0.9,0,D+8 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0235,0,0.95,0,
+SYN-0236,0,0.95,0,
+SYN-0237,0,0.95,0,
+SYN-0238,0,0.95,0,
+SYN-0239,0,0.95,0,
+SYN-0240,IIIb,0.9,0,D+6 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0241,I,0.9,0,"D+3 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0242,0,0.95,0,
+SYN-0243,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0244,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0245,0,0.95,0,
+SYN-0246,0,0.95,0,
+SYN-0247,0,0.95,0,
+SYN-0248,I,0.9,0,D+7 Serom laparotomie – převazy [I]
+SYN-0249,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0250,II,0.9,0,D+4 Pneumonie – ATB [II]
+SYN-0251,0,0.95,0,
+SYN-0252,II,0.9,0,D+4 Uroinfekce – ATB [II]
+SYN-0253,0,0.95,0,
+SYN-0254,0,0.95,0,
+SYN-0255,0,0.95,0,
+SYN-0256,0,0.95,0,
+SYN-0257,II,0.9,0,D+5 Paroxysmus fibrilace síní – amiodaron [II]
+SYN-0258,I,0.9,0,D+7 Serom laparotomie – převazy [I]
+SYN-0259,IIIa,0.9,0,"D+9 Sentinel bleeding, pseudoaneurysma – embolizace [IIIa]"
+SYN-0260,0,0.95,0,
+SYN-0261,0,0.95,0,
+SYN-0262,II,0.9,0,"D+3 Nauzea a zvracení – NGS, antiemetika [I] | D+8 Povrchová infekce rány – ATB [II]"
+SYN-0263,0,0.95,0,
+SYN-0264,I,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0265,0,0.95,0,
+SYN-0266,0,0.95,0,
+SYN-0267,0,0.95,0,
+SYN-0268,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0269,IIIb,0.9,0,D+9 Mechanický ileus z adhezí – relaparotomie [IIIb]
+SYN-0270,II,0.9,0,D+2 Přechodné subfebrilie bez fokusu [I] | D+7 Pneumonie – ATB [II]
+SYN-0271,0,0.95,0,
+SYN-0272,I,0.7,1,D+5 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0273,0,0.95,0,
+SYN-0274,0,0.95,0,
+SYN-0275,0,0.95,0,
+SYN-0276,I,0.9,0,D+5 Serom laparotomie – převazy [I]
+SYN-0277,0,0.95,0,
+SYN-0278,0,0.95,0,
+SYN-0279,0,0.95,0,
+SYN-0280,0,0.95,0,
+SYN-0281,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0282,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0283,I,0.9,0,D+5 Serom laparotomie – převazy [I]
+SYN-0284,0,0.95,0,
+SYN-0285,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0286,IIIb,0.9,0,D+3 Pooperační krvácení – relaparotomie [IIIb]
+SYN-0287,0,0.95,0,
+SYN-0288,0,0.95,0,
+SYN-0289,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0290,0,0.95,0,
+SYN-0291,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0292,IIIb,0.9,0,D+6 Pooperační krvácení – relaparotomie [IIIb]
+SYN-0293,0,0.95,0,
+SYN-0294,I,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0295,0,0.95,0,
+SYN-0296,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0297,0,0.95,0,
+SYN-0298,II,0.9,0,D+7 Porucha evakuace žaludku (DGE) grade B [II]
+SYN-0299,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0300,0,0.95,0,
+SYN-0301,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0302,II,0.9,0,D+6 Porucha evakuace žaludku (DGE) grade B [II]
+SYN-0303,I,0.9,0,"D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0304,0,0.95,0,
+SYN-0305,II,0.9,0,D+5 Povrchová infekce rány – ATB [II]
+SYN-0306,II,0.9,0,D+4 Pankreatická píštěl grade B [II]
+SYN-0307,I,0.9,0,D+2 Přechodné subfebrilie bez fokusu [I]
+SYN-0308,IIIb,0.9,0,D+2 Pooperační krvácení – relaparotomie [IIIb] | D+2 Anemizace – transfuze [II]
+SYN-0309,0,0.95,0,
+SYN-0310,0,0.95,0,
+SYN-0311,IIIb,0.9,0,D+3 Prolongovaný paralytický ileus – konzervativně [I] | D+4 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0312,IIIb,0.9,0,D+3 Pankreatická píštěl grade B [II] | D+6 Pooperační krvácení – relaparotomie [IIIb]
+SYN-0313,I,0.9,0,D+3 Hypokalémie – substituce iontů [I]
+SYN-0314,0,0.95,0,
+SYN-0315,0,0.95,0,
+SYN-0316,0,0.95,0,
+SYN-0317,0,0.95,0,
+SYN-0318,I,0.7,1,D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0319,0,0.95,0,
+SYN-0320,II,0.9,0,D+2 Anemizace – transfuze [II]
+SYN-0321,I,0.9,0,D+5 Serom laparotomie – převazy [I]
+SYN-0322,I,0.9,0,"D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0323,0,0.95,0,
+SYN-0324,0,0.95,0,
+SYN-0325,0,0.95,0,
+SYN-0326,IIIb,0.9,0,D+8 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0327,0,0.95,0,
+SYN-0328,0,0.95,0,
+SYN-0329,0,0.95,0,
+SYN-0330,0,0.95,0,
+SYN-0331,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0332,IIIa,0.7,1,D+2 Krvácení do GIT z anastomózy – endoskopická hemostáza [IIIa] | D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0333,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0334,I,0.9,0,D+4 Přechodné subfebrilie bez fokusu [I]
+SYN-0335,0,0.95,0,
+SYN-0336,IIIa,0.9,0,D+4 Paroxysmus fibrilace síní – amiodaron [II] | D+7 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0337,IIIb,0.9,0,D+4 Pooperační krvácení – relaparotomie [IIIb]
+SYN-0338,0,0.95,0,
+SYN-0339,0,0.95,0,
+SYN-0340,II,0.9,0,D+3 Paroxysmus fibrilace síní – amiodaron [II]
+SYN-0341,0,0.95,0,
+SYN-0342,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0343,IIIb,0.9,0,"D+5 Insuficience pankreatické anastomózy – relaparotomie [IIIb] | D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0344,I,0.7,1,D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0345,0,0.95,0,
+SYN-0346,0,0.95,0,
+SYN-0347,0,0.95,0,
+SYN-0348,I,0.7,1,D+5 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0349,IIIa,0.9,0,D+9 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0350,0,0.95,0,
+SYN-0351,0,0.95,0,
+SYN-0352,0,0.95,0,
+SYN-0353,0,0.95,0,
+SYN-0354,0,0.95,0,
+SYN-0355,0,0.95,0,
+SYN-0356,0,0.95,0,
+SYN-0357,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0358,0,0.95,0,
+SYN-0359,IVa,0.9,0,D+5 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0360,IIIa,0.9,0,D+2 Paroxysmus fibrilace síní – amiodaron [II] | D+7 Biliární leak z HJA – PTD [IIIa]
+SYN-0361,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0362,I,0.9,0,D+2 Hypokalémie – substituce iontů [I]
+SYN-0363,0,0.95,0,
+SYN-0364,0,0.95,0,
+SYN-0365,0,0.95,0,
+SYN-0366,0,0.95,0,
+SYN-0367,0,0.95,0,
+SYN-0368,0,0.95,0,
+SYN-0369,0,0.95,0,
+SYN-0370,II,0.9,0,D+4 Pneumonie – ATB [II] | D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0371,II,0.9,0,D+4 Porucha evakuace žaludku (DGE) grade B [II] | D+5 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0372,I,0.9,0,D+4 Přechodné subfebrilie bez fokusu [I]
+SYN-0373,0,0.95,0,
+SYN-0374,IVb,0.9,0,"D+3 Prolongovaný paralytický ileus – konzervativně [I] | D+8 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0375,IVa,0.9,0,D+3 Akutní renální selhání (CVVHDF) [IVa]
+SYN-0376,0,0.95,0,
+SYN-0377,I,0.9,0,D+2 Hypokalémie – substituce iontů [I]
+SYN-0378,0,0.95,0,
+SYN-0379,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0380,IIIb,0.9,0,D+6 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0381,0,0.95,0,
+SYN-0382,II,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I] | D+6 Porucha evakuace žaludku (DGE) grade B [II]"
+SYN-0383,II,0.9,0,D+3 Pankreatická píštěl grade B [II]
+SYN-0384,I,0.9,0,D+3 Hypokalémie – substituce iontů [I]
+SYN-0385,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0386,I,0.7,1,D+5 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0387,I,0.9,0,D+6 Serom laparotomie – převazy [I]
+SYN-0388,0,0.95,0,
+SYN-0389,0,0.95,0,
+SYN-0390,0,0.95,0,
+SYN-0391,IIIa,0.9,0,D+7 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0392,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0393,0,0.95,0,
+SYN-0394,IVa,0.9,0,D+7 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0395,II,0.9,0,D+3 Pankreatická píštěl grade B [II]
+SYN-0396,IVb,0.9,0,"D+11 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0397,I,0.9,0,"D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0398,0,0.95,0,
+SYN-0399,IIIa,0.9,0,D+5 Serom laparotomie – převazy [I] | D+8 Fluidothorax – hrudní drenáž [IIIa]
+SYN-0400,0,0.95,0,
+SYN-0401,0,0.95,0,
+SYN-0402,II,0.9,0,D+4 Porucha evakuace žaludku (DGE) grade B [II] | D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0403,IVb,0.9,0,"D+7 Porucha evakuace žaludku (DGE) grade B [II] | D+8 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0404,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0405,IIIa,0.7,1,D+4 Krvácení do GIT z anastomózy – endoskopická hemostáza [IIIa] | D+7 Serom laparotomie – převazy [I]
+SYN-0406,0,0.95,0,
+SYN-0407,IIIa,0.9,0,D+6 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0408,0,0.95,0,
+SYN-0409,I,0.7,1,D+5 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0410,IVa,0.9,0,D+3 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0411,0,0.95,0,
+SYN-0412,0,0.95,0,
+SYN-0413,IIIb,0.9,0,"D+4 Nauzea a zvracení – NGS, antiemetika [I] | D+7 Dehiscence laparotomie – resutura v CA [IIIb]"
+SYN-0414,IVb,0.9,0,"D+10 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0415,IVb,0.9,0,"D+7 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0416,IVa,0.9,0,D+3 Přechodné subfebrilie bez fokusu [I] | D+5 Respirační selhání při pneumonii (UPV) [IVa]
+SYN-0417,II,0.9,0,D+4 Přechodné subfebrilie bez fokusu [I] | D+5 Paroxysmus fibrilace síní – amiodaron [II]
+SYN-0418,0,0.95,0,
+SYN-0419,0,0.95,0,
+SYN-0420,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0421,0,0.95,0,
+SYN-0422,0,0.95,0,
+SYN-0423,I,0.9,0,"D+3 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0424,0,0.95,0,
+SYN-0425,0,0.95,0,
+SYN-0426,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0427,0,0.95,0,
+SYN-0428,0,0.95,0,
+SYN-0429,0,0.95,0,
+SYN-0430,II,0.9,0,D+4 Uroinfekce – ATB [II] | D+4 Přechodné subfebrilie bez fokusu [I]
+SYN-0431,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0432,0,0.95,0,
+SYN-0433,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0434,II,0.9,0,D+2 Anemizace – transfuze [II]
+SYN-0435,0,0.75,1,D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0436,I,0.9,0,D+3 Přechodné subfebrilie bez fokusu [I]
+SYN-0437,0,0.95,0,
+SYN-0438,0,0.95,0,
+SYN-0439,IIIb,0.9,0,D+8 Insuficience pankreatické anastomózy – relaparotomie [IIIb]
+SYN-0440,0,0.95,0,
+SYN-0441,0,0.95,0,
+SYN-0442,0,0.95,0,
+SYN-0443,0,0.95,0,
+SYN-0444,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0445,II,0.9,0,D+4 Pankreatická píštěl grade B [II]
+SYN-0446,0,0.95,0,
+SYN-0447,I,0.9,0,"D+5 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0448,IVb,0.9,0,D+6 Pankreatická píštěl grade C se septickým šokem a MODS [IVb]
+SYN-0449,II,0.9,0,D+4 Pneumonie – ATB [II]
+SYN-0450,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0451,II,0.9,0,D+1 Anemizace – transfuze [II]
+SYN-0452,0,0.95,0,
+SYN-0453,0,0.95,0,
+SYN-0454,0,0.95,0,
+SYN-0455,0,0.95,0,
+SYN-0456,0,0.95,0,
+SYN-0457,0,0.95,0,
+SYN-0458,I,0.9,0,D+2 Hypokalémie – substituce iontů [I]
+SYN-0459,IVa,0.9,0,D+3 Respirační selhání při pneumonii (UPV) [IVa] | D+5 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0460,0,0.75,1,D+4 Biochemický únik z drénu bez klinického dopadu [0]
+SYN-0461,IIIb,0.9,0,D+4 Biochemický únik z drénu bez klinického dopadu [0] | D+11 Mechanický ileus z adhezí – relaparotomie [IIIb]
+SYN-0462,II,0.9,0,D+4 Pankreatická píštěl grade B [II]
+SYN-0463,0,0.95,0,
+SYN-0464,0,0.95,0,
+SYN-0465,0,0.95,0,
+SYN-0466,IIIa,0.9,0,D+8 Fluidothorax – hrudní drenáž [IIIa]
+SYN-0467,0,0.95,0,
+SYN-0468,0,0.95,0,
+SYN-0469,0,0.95,0,
+SYN-0470,I,0.9,0,D+3 Přechodné subfebrilie bez fokusu [I]
+SYN-0471,0,0.95,0,
+SYN-0472,0,0.95,0,
+SYN-0473,0,0.95,0,
+SYN-0474,I,0.9,0,D+3 Přechodné subfebrilie bez fokusu [I]
+SYN-0475,II,0.9,0,D+5 Pneumonie – ATB [II]
+SYN-0476,II,0.9,0,D+6 Porucha evakuace žaludku (DGE) grade B [II]
+SYN-0477,0,0.95,0,
+SYN-0478,II,0.9,0,D+6 Kolitida C. difficile – vankomycin [II]
+SYN-0479,II,0.9,0,D+4 Pankreatická píštěl grade B [II]
+SYN-0480,II,0.9,0,D+4 Pankreatická píštěl grade B [II]
+SYN-0481,IIIa,0.9,0,D+7 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0482,0,0.95,0,
+SYN-0483,I,0.9,0,D+5 Přechodné subfebrilie bez fokusu [I]
+SYN-0484,II,0.9,0,D+4 Pneumonie – ATB [II]
+SYN-0485,0,0.95,0,
+SYN-0486,0,0.95,0,
+SYN-0487,I,0.7,1,D+4 Prolongovaný paralytický ileus – konzervativně [I]
+SYN-0488,I,0.9,0,"D+2 Nauzea a zvracení – NGS, antiemetika [I]"
+SYN-0489,IIIb,0.9,0,D+7 Pooperační krvácení – relaparotomie [IIIb]
+SYN-0490,0,0.95,0,
+SYN-0491,IIIb,0.9,0,D+6 Mechanický ileus z adhezí – relaparotomie [IIIb]
+SYN-0492,0,0.95,0,
+SYN-0493,IVb,0.9,0,"D+4 Biochemický únik z drénu bez klinického dopadu [0] | D+6 Masivní krvácení, hemoragický šok [IVb]"
+SYN-0494,IIIa,0.9,0,D+8 Absces – CT navigovaná perkutánní drenáž [IIIa]
+SYN-0495,I,0.9,0,D+4 Hypokalémie – substituce iontů [I]
+SYN-0496,I,0.7,1,"D+2 Mírná nauzea, odezněla spontánně [I]"
+SYN-0497,IVa,0.9,0,D+5 Akutní renální selhání (CVVHDF) [IVa] | D+5 Pankreatická píštěl grade B [II]
+SYN-0498,0,0.95,0,
+SYN-0499,0,0.95,0,
+SYN-0500,0,0.95,0,

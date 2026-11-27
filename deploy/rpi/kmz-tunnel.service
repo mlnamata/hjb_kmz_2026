@@ -1,0 +1,12 @@
+[Unit]
+Description=KMZ Cloudflare quick tunnel (URL v /tmp/cloudflared.log a ~/kmz_tunnel_url.txt)
+After=network-online.target kmz-api.service
+
+[Service]
+User=__USER__
+ExecStart=/usr/bin/env bash -c 'cloudflared tunnel --no-autoupdate --url http://localhost:8000 2>&1 | tee /tmp/cloudflared.log | grep --line-buffered -o "https://[a-z0-9-]*\.trycloudflare\.com" | while read u; do echo "$u" > /home/__USER__/kmz_tunnel_url.txt; done'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

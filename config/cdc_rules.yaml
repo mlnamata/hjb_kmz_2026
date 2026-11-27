@@ -1,0 +1,295 @@
+# =============================================================================
+#  CDC pravidla – JEDINÝ zdroj pravdy pro mapování "co se udělalo" -> stupeň.
+#  ----------------------------------------------------------------------------
+#  * Regexy se aplikují na text po normalizaci: lowercase + BEZ DIAKRITIKY
+#    (č->c, ř->r, ...), délka textu se nemění => citace sedí na originál.
+#  * "Klinik přijde se změnou a máte 30 minut" => měň TENTO soubor, ne kód.
+#    API: PUT /config/rules (hot reload), CLI: python -m kmz.cli rules-check
+#  * Každá položka má `why` – jde 1:1 do reasoning trace a do UI.
+#  * `borderline: [..]` = sporná interpretace => snížená jistota + alternativa.
+# =============================================================================
+version: 1
+
+# Negace: když je v okně PŘED shodou tento výraz, shoda se ignoruje.
+negation_window_chars: 30
+negations:
+  - "bez "
+  - "bez nutnosti"
+  - "neni indikovan"
+  - "nebyl[ao]? nutn"
+  - "neguje"
+  - "nezjisten"
+  - "zadn[ae] "
+  - "bez znamek"
+  - "vylouc"
+
+# Kontext, který z potenciální komplikace dělá "nic" (stupeň 0) nebo ji neguje.
+exclusions:
+  - id: icu_monitoring
+    pattern: "(orim|aro|jip)[^.]{0,40}k monitoraci|k monitoraci[^.]{0,40}(orim|aro|jip)"
+    why: "Plánovaný pobyt na JIP/ORIM k monitoraci NENÍ komplikace (není to IV)."
+  - id: back_to_icu
+    pattern: "^\\s*(d\\+\\d+\\s*)?zpet na (jip|oddeleni)"
+    why: "Návrat na JIP po plánované monitoraci – není komplikace."
+  - id: prophylaxis
+    pattern: "profylax|preventivni davk"
+    why: "Profylaktická medikace (ATB při úvodu, preventivní somatostatin) není léčba komplikace."
+
+# -----------------------------------------------------------------------------
+#  Obecné detektory zásahů (doménově nezávislé => robustnost na jiné obory).
+#  Stupeň komplikace = nejvyšší zásah, který si vyžádala.
+# -----------------------------------------------------------------------------
+interventions:
+  death:
+    grade: V
+    patterns: ["nemocn[ya] zemrel", "exitus letalis", "\\bexitus\\b", "pacient(ka)? zemrel"]
+    why: "Úmrtí pacienta => V."
+  reoperation_ga:
+    grade: IIIb
+    patterns:
+      - "relaparotom"
+      - "reoperac"
+      - "rethorakotom"
+      - "revize na sale|prevezena? na sal"
+      - "resutur[a-z]* v ca"
+      - "\\bv ca\\b"
+      - "v celkove anestezii"
+      - "adheziolyz"
+    why: "Zákrok v celkové anestezii (reoperace) => IIIb."
+  intervention_no_ga:
+    grade: IIIa
+    patterns:
+      - "perkutann[ia] drenaz"
+      - "(ct|uz|sono)[ -]?navigovan"
+      - "drenaz pod (ct|uz)"
+      - "\\bptd\\b"
+      - "pigtail"
+      - "hrudni drenaz"
+      - "\\bpunkc"
+      - "embolizac"
+      - "endoskopick[a-z]* (hemostaz|stent|drenaz|clip|klip)"
+      - "\\bercp\\b"
+      - "\\bv la\\b|mistni anestez"
+    why: "Endoskopický / radiologický / chirurgický zákrok bez celkové anestezie => IIIa."
+  drugs:
+    grade: II
+    patterns:
+      - "\\batb\\b"
+      - "antibiotik"
+      - "amoxicilin|klavulan|piperacilin|tazobaktam|meropenem|imipenem|ceftriaxon|cefotaxim|ciprofloxacin|vankomycin|metronidazol|gentamicin|kolistin|linezolid"
+      - "transfuz|erymas|\\btu (erymasy|ery)|\\d+ ?tu\\b|mrazen[a-z]* plazm"
+      - "parenteraln[ia] vyziv|\\btpn\\b|\\bpn\\b|kombinovan[a-z]* vyziv"
+      - "amiodaron|kardioverz"
+      - "terapeuticky somatostatin"
+      - "terapeutick[a-z]* (lmwh|heparin|antikoagul)"
+    why: "Farmakoterapie nad rámec stupně I (ATB, transfuze, PN, antiarytmika) => II."
+  minor:
+    grade: I
+    patterns:
+      - "antiemetik"
+      - "analget"
+      - "antipyret"
+      - "prokinetik"
+      - "substituc[a-z]* iont|substituce k\\b|hypokalem"
+      - "diuretik"
+      - "prevaz"
+      - "rozpusten[a-z]* (rany|kozni sutury)"
+      - "(opakovan[a-z]* )?zaveden[a-z]* ngs"
+      - "odeznel[ao]? spontanne"
+      - "subfebrili"
+    why: "Odchylka řešená jen povolenými prostředky (antiemetika, analgetika, elektrolyty, převazy) => I."
+
+# Orgánová selhání pro rozlišení IVa (1 orgán) vs IVb (>= 2 orgány / MODS).
+organ_failure:
+  respiratory: ["\\bupv\\b", "intubac", "reintubac", "umel[a-z]* plicni ventilac", "respiracni selhan"]
+  circulatory: ["noradrenalin", "vazopresor", "katecholamin", "septick[a-z]* sok", "hemoragick[a-z]* sok", "kardiogenni sok", "obehov[a-z]* selhan"]
+  renal: ["cvvhdf", "\\bcvvh", "hemodialyz", "\\bdialyz", "renalni selhan", "selhani ledvin"]
+  hepatic: ["jaterni selhan"]
+  neurologic: ["\\bkoma\\b", "gcs [3-8]\\b"]
+  coagulation: ["\\bdic\\b"]
+mods_patterns: ["\\bmods\\b", "multiorgan", "viceorgan"]
+
+# -----------------------------------------------------------------------------
+#  Katalog známých komplikací (z analýzy 500 syntetických případů, viz docs/04_DATA.md).
+#  Přednost před obecnými detektory; obecné detektory běží vždy jako kontrola
+#  konzistence (nesoulad => příznak do fronty k revizi).
+# -----------------------------------------------------------------------------
+catalog:
+  - id: popf_c_death
+    label: "Pankreatická píštěl grade C, septický šok, MODS"
+    category: pistel
+    pattern: "pankreaticka pistel grade c[^.]*(progrese mods)"
+    grade: IVb
+    why: "POPF C se septickým šokem a progresí MODS => IVb (při úmrtí => V)."
+  - id: popf_c
+    label: "Pankreatická píštěl grade C se septickým šokem a MODS"
+    category: pistel
+    pattern: "pankreaticka pistel grade c"
+    grade: IVb
+    why: "POPF C, septický šok + MODS (oběh, plíce, ledviny), relaparotomie, ORIM => IVb."
+  - id: hemorrhage_massive
+    label: "Masivní krvácení, hemoragický šok"
+    category: krvaceni
+    pattern: "masivni krvaceni"
+    grade: IVb
+    why: "Hemoragický šok + UPV + CVVHDF = selhání ≥ 2 orgánů => IVb."
+  - id: resp_failure_pneumonia
+    label: "Respirační selhání při pneumonii (UPV)"
+    category: plicni
+    pattern: "respiracni selhani"
+    grade: IVa
+    why: "Selhání jednoho orgánu (plíce) s UPV na ORIM => IVa."
+  - id: aki_cvvhdf
+    label: "Akutní renální selhání (CVVHDF)"
+    category: renalni
+    pattern: "akutni renalni selhani"
+    grade: IVa
+    why: "Selhání jednoho orgánu (ledviny) s náhradou funkce => IVa."
+  - id: anastomotic_leak_reop
+    label: "Insuficience pankreatické anastomózy – relaparotomie"
+    category: pistel
+    pattern: "insuficience pankreaticke anastomozy[^.]*relaparotom"
+    grade: IIIb
+    why: "Relaparotomie v CA => IIIb."
+  - id: bleeding_reop
+    label: "Pooperační krvácení – relaparotomie"
+    category: krvaceni
+    pattern: "pooperacni krvaceni[^.]*relaparotom"
+    grade: IIIb
+    why: "Relaparotomie v CA, hemostáza => IIIb."
+  - id: adhesive_ileus_reop
+    label: "Mechanický ileus z adhezí – relaparotomie"
+    category: git
+    pattern: "mechanicky ileus"
+    grade: IIIb
+    why: "Relaparotomie + adheziolýza v CA => IIIb."
+  - id: burst_abdomen
+    label: "Dehiscence laparotomie – resutura v CA"
+    category: rana
+    pattern: "dehiscence laparotomie"
+    grade: IIIb
+    why: "Resutura v celkové anestezii => IIIb."
+  - id: abscess_drainage
+    label: "Absces – CT navigovaná perkutánní drenáž"
+    category: infekce
+    pattern: "absces[^.]*drenaz"
+    grade: IIIa
+    why: "Perkutánní drenáž v LA => IIIa."
+  - id: pleural_effusion_drain
+    label: "Fluidothorax – hrudní drenáž"
+    category: plicni
+    pattern: "fluidothorax"
+    grade: IIIa
+    why: "Hrudní drenáž v LA => IIIa."
+  - id: biliary_leak_ptd
+    label: "Biliární leak z HJA – PTD"
+    category: pistel
+    pattern: "biliarni leak"
+    grade: IIIa
+    why: "Perkutánní transhepatální drenáž => IIIa."
+  - id: sentinel_bleed_embolization
+    label: "Sentinel bleeding, pseudoaneurysma – embolizace"
+    category: krvaceni
+    pattern: "sentinel bleeding|pseudoaneurysm"
+    grade: IIIa
+    why: "Angiografická embolizace (bez CA) => IIIa."
+  - id: git_bleed_endoscopy
+    label: "Krvácení do GIT z anastomózy – endoskopická hemostáza"
+    category: krvaceni
+    pattern: "krvaceni do git"
+    grade: IIIa
+    borderline: [IIIb]
+    why: "Endoskopická hemostáza => IIIa (IIIb jen pokud proběhla v CA – v textu typicky chybí!)."
+  - id: popf_b
+    label: "Pankreatická píštěl grade B"
+    category: pistel
+    pattern: "pankreaticka pistel grade b"
+    grade: II
+    why: "Terapeutický somatostatin, ATB, PN bez intervence => II (s drenáží by byla IIIa)."
+  - id: dge_b
+    label: "Porucha evakuace žaludku (DGE) grade B"
+    category: git
+    pattern: "porucha evakuace zaludku"
+    grade: II
+    why: "Parenterální výživa => II."
+  - id: afib_amiodarone
+    label: "Paroxysmus fibrilace síní – amiodaron"
+    category: kardio
+    pattern: "paroxysmus fis|fibrilac[ei] sini"
+    grade: II
+    why: "Farmakologická kardioverze amiodaronem => II."
+  - id: anemia_transfusion
+    label: "Anemizace – transfuze"
+    category: krvaceni
+    pattern: "anemizace"
+    grade: II
+    why: "Podání transfuze (TU erymasy) => II."
+  - id: pneumonia_atb
+    label: "Pneumonie – ATB"
+    category: plicni
+    pattern: "pneumonie"
+    grade: II
+    why: "Antibiotická léčba => II."
+  - id: ssi_superficial
+    label: "Povrchová infekce rány – ATB"
+    category: rana
+    pattern: "povrchova infekce rany|infekt rany"
+    grade: II
+    why: "Rozpuštění rány + ATB => II (bez ATB by bylo I)."
+  - id: uti
+    label: "Uroinfekce – ATB"
+    category: infekce
+    pattern: "uroinfekce|infekce mocov"
+    grade: II
+    why: "Antibiotická léčba => II."
+  - id: cdiff
+    label: "Kolitida C. difficile – vankomycin"
+    category: infekce
+    pattern: "c\\. ?difficile|klostridi"
+    grade: II
+    why: "Perorální vankomycin => II."
+  - id: seroma
+    label: "Serom laparotomie – převazy"
+    category: rana
+    pattern: "serom"
+    grade: I
+    why: "Rozpuštění kožní sutury u lůžka a převazy => I."
+  - id: ileus_paralytic
+    label: "Prolongovaný paralytický ileus – konzervativně"
+    category: git
+    pattern: "paralyticky ileus"
+    grade: I
+    borderline: [II]
+    why: "Konzervativní postup, prokinetika (~antiemetika) => I. Pokud PN => II."
+  - id: nausea_ngs
+    label: "Nauzea a zvracení – NGS, antiemetika"
+    category: git
+    pattern: "nauzea a zvraceni"
+    grade: I
+    why: "Antiemetika a zavedení NGS u lůžka => I."
+  - id: hypokalemia
+    label: "Hypokalémie – substituce iontů"
+    category: metabol
+    pattern: "hypokalemie"
+    grade: I
+    why: "Elektrolyty jsou výslovně povoleny ve stupni I."
+  - id: subfebrile
+    label: "Přechodné subfebrilie bez fokusu"
+    category: infekce
+    pattern: "subfebrilie bez"
+    grade: I
+    why: "Bez léčby nad rámec antipyretik => I."
+  - id: mild_nausea
+    label: "Mírná nauzea, odezněla spontánně"
+    category: git
+    pattern: "mirna nauzea"
+    grade: I
+    borderline: ["0"]
+    why: "Odchylka bez léčby => I (část klinik nepočítá jako komplikaci => 0)."
+  - id: biochemical_leak
+    label: "Biochemický únik z drénu bez klinického dopadu"
+    category: pistel
+    pattern: "biochemicky unik"
+    grade: "0"
+    borderline: [I]
+    why: "ISGPS 2016: biochemical leak NENÍ píštěl ani komplikace => 0 (drén ponechán déle => někdo dá I)."

@@ -1,0 +1,23 @@
+# tajemství
+.env
+.env.*
+!.env.example
+*.pem
+kmz.env
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+# runtime
+data/kmz.sqlite
+data/*.sqlite
+data/cache/
+# web
+web/node_modules/
+web/.next/
+web/.vercel/
+web/out/
+# os
+.DS_Store

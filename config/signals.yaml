@@ -1,0 +1,128 @@
+# =============================================================================
+#  Včasné varování (early warning) – signály zhoršení v průběžné dokumentaci.
+#  Regexy na normalizovaný text (lowercase, bez diakritiky). Každý alert = důkaz.
+#  Alerty jdou vypnout: `enabled: false` (globálně) nebo `enabled: false` u signálu.
+# =============================================================================
+enabled: true
+window_hours: 48          # klouzavé okno pro součet vah
+alert_threshold: 4.0      # součet vah v okně, kdy se rozsvítí alert
+cooldown_hours: 72        # další alert nejdřív po této době (bez nových signálů)
+negation_window_chars: 25
+negations: ["bez ", "neguje", "negativn", "nezjist", "nejsou ", "neni "]
+
+signals:
+  fever:
+    label: "Horečka"
+    weight: 2.0
+    patterns: ["(?<![a-z])febril", "tt 3[89][,.]\\d", "teplota:? 3[89][,.]\\d", "3[89][,.]\\d ?°c"]
+  subfebrile:
+    label: "Subfebrilie"
+    weight: 0.75
+    patterns: ["subfebril"]
+  crp_high:
+    label: "CRP > 150"
+    weight: 1.5
+    value_regex: "crp\\s*:?\\s*(\\d{2,3})"
+    min_value: 150
+  drain_turbid:
+    label: "Patologická sekrece z drénu"
+    weight: 2.5
+    patterns: ["kaln[a-z]* sekrec", "hemoragick[a-z]* sekrec", "bilozn", "amylaza z drenu (pozitivn|zvysen|vysok)", "zkalen"]
+  new_antibiotics:
+    label: "Nově nasazená ATB"
+    weight: 1.5
+    first_only: true
+    patterns: ["zahajen[a-z]* atb", "nasazen[a-z]* atb", "atb dle", "piperacilin|meropenem|ceftriaxon|vankomycin|metronidazol|amoxicilin"]
+  hemodynamic:
+    label: "Oběhová nestabilita"
+    weight: 3.0
+    patterns: ["hypotenz", "tachykard", "obehove nestabil", "noradrenalin", "laktat [4-9]", "(septick|hemoragick)[a-z]* sok"]
+  icu_transfer:
+    label: "Překlad na JIP/ORIM"
+    weight: 2.0
+    patterns: ["preklad na (orim|aro|jip)", "prijem na (orim|aro)"]
+  imaging_collection:
+    label: "Kolekce/absces na zobrazení"
+    weight: 2.5
+    patterns: ["kolekce", "absces", "insuficienc", "volna tekutina", "unik kontrast", "pneumoperiton"]
+  culture_positive:
+    label: "Pozitivní kultivace"
+    weight: 1.5
+    patterns: ["kultivac[a-z]* pozitivn", "kultivacne [a-z]\\. ?[a-z]", "e\\. coli", "s\\. aureus", "klebsiell", "pseudomonas"]
+  anemia:
+    label: "Anemizace / pokles Hb"
+    weight: 1.5
+    patterns: ["anemizac", "pokles hb", "\\bhb (6\\d|7\\d)\\b"]
+  worsening:
+    label: "Subjektivní zhoršení"
+    weight: 0.75
+    patterns: ["zhorsen", "bolest[a-z]* bricha", "zvraci", "dusnost", "desaturac", "slabsi"]
+  ileus:
+    label: "Porucha pasáže"
+    weight: 1.0
+    patterns: ["meteorist", "bez peristaltik", "ileus", "odpad[a-z]* z ngs (\\d{3,})"]
+
+# Mapování kombinací signálů na podezření (první shoda vyhrává).
+suspicions:
+  - when: [drain_turbid, fever]
+    text: "Podezření na pankreatickou píštěl / insuficienci anastomózy"
+  - when: [drain_turbid]
+    text: "Podezření na únik z anastomózy (pankreatická/biliární píštěl)"
+  - when: [hemodynamic, anemia]
+    text: "Podezření na pooperační krvácení"
+  - when: [imaging_collection]
+    text: "Intraabdominální kolekce / absces"
+  - when: [culture_positive, fever]
+    text: "Infekční komplikace (uroinfekce / katetrová / ranná infekce)"
+  - when: [hemodynamic]
+    text: "Oběhová nestabilita – vyloučit sepsi/krvácení"
+  - when: [fever]
+    text: "Febrilní stav – hledat fokus infekce"
+  - when: [anemia]
+    text: "Anemizace – vyloučit krvácení"
+  - when: []
+    text: "Zhoršující se stav – zvážit vyšetření"
+
+# Rizikové faktory při příjmu (pankreatická chirurgie; pro jiné obory rozšiř).
+risk_factors:
+  - key: age
+    label: "Věk ≥ 70"
+    weight: 1.0
+  - key: asa
+    label: "ASA ≥ 3"
+    weight: 1.5
+    value_regex: "asa:?\\s*([1-5])"
+    min_value: 3
+  - key: diabetes
+    label: "Diabetes mellitus"
+    weight: 1.0
+    patterns: ["diabetes mellitus"]
+  - key: bmi
+    label: "BMI ≥ 30 nebo < 18,5"
+    weight: 1.0
+  - key: soft_pancreas
+    label: "Měkký pankreas (riziko POPF)"
+    weight: 2.0
+    patterns: ["charakter pankreatu: mekk"]
+  - key: small_duct
+    label: "Wirsung ≤ 3 mm (riziko POPF)"
+    weight: 1.5
+    value_regex: "prumer wirsungu \\(mm\\): (\\d+)"
+    max_value: 3
+  - key: blood_loss
+    label: "Krevní ztráta > 700 ml"
+    weight: 1.0
+    value_regex: "krevni ztrata:? (\\d{3,4}) ?ml"
+    min_value: 700
+  - key: neoadjuvant
+    label: "Neoadjuvantní chemoterapie"
+    weight: 0.5
+    patterns: ["neoadjuvantn"]
+  - key: biliary_stent
+    label: "Předoperační biliární stent / drenáž"
+    weight: 1.0
+    patterns: ["biliarni stent", "\\bercp\\b", "\\bptd\\b"]
+  - key: catheter
+    label: "Močový katetr / CVK"
+    weight: 0.5
+    patterns: ["mocov[a-z]* katetr", "\\bpmk\\b", "\\bcvk\\b"]
