@@ -260,7 +260,7 @@ def classify(case: Case, rules: Rules | None = None) -> Prediction:
                     evidence=[ev], source="catalog", borderline=[_grade(b) for b in item.get("borderline", [])],
                 )
                 trace.append(f"D+{day}: '{item['label']}' → {g} ({item['why']})")
-                if cdc.rank(g_generic) > cdc.rank(g):
+                if cdc.rank(g_generic) > cdc.rank(g) and cdc.rank(g_generic) >= cdc.rank("II"):
                     flags.append(Flag(code="catalog_vs_generic", severity="warn", evidence=[ev],
                                       message=f"D+{day}: katalog říká {g}, obecné detektory zásahů {g_generic} – ověřit."))
             else:
@@ -337,3 +337,68 @@ def classify(case: Case, rules: Rules | None = None) -> Prediction:
         alternatives=alts, cci=cdc.cci(c.grade for c in comps), complications=comps, flags=flags,
         reasoning_trace=trace, method=METHOD,
     )
+
+
+# ---------------------------------------------------------------- CDC žebřík (kontrafaktuální vysvětlení)
+LADDER = [
+    ("I", "Odchylka od běžného průběhu (antiemetika, analgetika, elektrolyty, převazy)", ["minor"]),
+    ("II", "Léky navíc: ATB, transfuze, parenterální výživa, antiarytmika", ["drugs"]),
+    ("IIIa", "Zákrok BEZ celkové anestezie (drenáž, endoskopie, embolizace)", ["intervention_no_ga"]),
+    ("IIIb", "Zákrok V celkové anestezii (reoperace)", ["reoperation_ga"]),
+    ("IVa", "Selhání 1 orgánu s orgánovou podporou (UPV, dialýza, vazopresory)", ["organ1"]),
+    ("IVb", "Selhání ≥ 2 orgánů / MODS", ["organ2"]),
+    ("V", "Úmrtí pacienta", ["death"]),
+]
+
+
+def ladder(case: Case, pred: Prediction | None = None, rules: Rules | None = None) -> list[dict]:
+    """Pro každý stupeň: je kritérium v pooperační dokumentaci doložené? + první citace.
+
+    Odpovídá na "proč ne vyšší / proč ne nižší stupeň". Exkluze (monitorace na JIP, profylaxe) respektuje.
+    """
+    rules = rules or get_rules()
+    pred = pred or classify(case, rules)
+    found: dict[str, Evidence] = {}
+    docs = _postop_docs(case)
+    rep = case.discharge_report
+    for d in ([rep] if rep else []) + docs:
+        text = d.text
+        if d is rep:  # jen sekce průběhu, ne anamnéza
+            m = _SECTION.search(text)
+            if not m:
+                continue
+            base, text = m.start(1), m.group(1)
+        else:
+            base = 0
+        for name, _g, s, e in detect_interventions(text, rules):
+            if name == "death" or (name == "minor" and d is not rep):  # běžná analgezie v dekurzech není komplikace
+                continue
+            seg = norm(text[max(0, s - 120): e + 40])
+            if name == "drugs" and rx("profylax|preventivni davk").search(seg):
+                continue
+            key = name
+            if key not in found:
+                found[key] = _ev(d, base + s, base + e)
+        organs = organ_failures(text, rules) - {"MODS"}
+        mods = "MODS" in organ_failures(text, rules)
+        if (organs or mods) and not excluded(text, rules):
+            pats = sum(rules.raw["organ_failure"].values(), []) + rules.raw.get("mods_patterns", [])
+            hits = find_all(text, pats, rules.negations, rules.window)
+            if hits:
+                ev = _ev(d, base + hits[0][1], base + hits[0][2])
+                found.setdefault("organ1", ev)
+                if mods or len(organs) >= 2:
+                    found.setdefault("organ2", ev)
+    death = _death(case, rules)
+    if death:
+        found["death"] = death
+    out = []
+    for g, desc, keys in LADDER:
+        ev = next((found[k] for k in keys if k in found), None)
+        rank_ok = cdc.rank(g) <= cdc.rank(pred.grade)
+        out.append({
+            "grade": g, "criterion": desc, "met": ev is not None, "evidence": ev.model_dump() if ev else None,
+            "status": ("doloženo" if ev else ("není podmínkou" if rank_ok else "nenalezeno")),
+            "is_proposed": g == pred.grade,
+        })
+    return out

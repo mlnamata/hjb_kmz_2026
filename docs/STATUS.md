@@ -5,8 +5,8 @@ Formát: `- [x] hotovo`, `- [ ] rozpracováno`, `!! blokuje`, `@X: vzkaz pro rol
 ## Společné
 - Veřejná URL API (RPi): _doplní C_
 - Web (Vercel): _doplní D_
-- Labely od zadavatele: _zatím nejsou_ (viz docs/11_OTAZKY_MENTOR.md)
-- Baseline zadavatele (lokální zero-shot): _?_
+- Labely od zadavatele: **ANO** – ukázka `data/labels_sample.csv` (9 řádků, pravidla 9/9). Celý soubor → `data/labels.csv` (!! doplnit)
+- Baseline: **zadavatel ji NEPOČÍTÁ** – cílem je dashboard + HITL + on-prem (viz docs/11_OTAZKY_MENTOR.md)
 
 ## A – MODEL
 - [ ] LLM na 30 případech vs silver

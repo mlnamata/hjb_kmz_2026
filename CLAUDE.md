@@ -6,6 +6,13 @@ s citací důkazu, mírou jistoty, human-in-the-loop revizí, včasným varován
 
 Hackathon: **27.–29. 11. 2026**, FN u sv. Anny, Brno. Start v pátek ve 13:00, výsledky v neděli. Na čase záleží víc než na eleganci.
 
+## ⚡ PRIORITY po odpovědi zadavatelky (pá 19:07) – čti jako první
+1. **Neměří se procenta proti baseline.** Hodnotí se: dashboard pro lékaře, transparentnost, vizualizace hospitalizace,
+   human-in-the-loop, originalita („Be original“), funkční demo, a **technický popis on-premise nasazení s lokálním LLM**.
+2. **On-premise first:** vše musí jít provozovat v síti FNB bez cloudu (pravidla offline + lokální LLM přes Ollama/vLLM).
+   Claude API smíme používat při vývoji na syntetických datech, ale v prezentaci a architektuře je výchozí lokální LLM.
+3. Labely jsou k dispozici (`data/labels*.csv`) – přesnost měříme, ale je to důkaz důvěryhodnosti, ne cíl.
+
 ## 0. Než začneš (2 minuty)
 1. `git pull --rebase --autostash`
 2. Přečti `docs/STATUS.md` (kdo na čem dělá) a **svou roli** v `docs/03_TYM_4_CLAUDE.md`.

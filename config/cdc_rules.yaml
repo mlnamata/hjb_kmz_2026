@@ -95,7 +95,6 @@ interventions:
       - "prevaz"
       - "rozpusten[a-z]* (rany|kozni sutury)"
       - "(opakovan[a-z]* )?zaveden[a-z]* ngs"
-      - "odeznel[ao]? spontanne"
       - "subfebrili"
     why: "Odchylka řešená jen povolenými prostředky (antiemetika, analgetika, elektrolyty, převazy) => I."
 
@@ -278,14 +277,14 @@ catalog:
     category: infekce
     pattern: "subfebrilie bez"
     grade: I
+    borderline: ["0"]
     why: "Bez léčby nad rámec antipyretik => I."
   - id: mild_nausea
     label: "Mírná nauzea, odezněla spontánně"
     category: git
     pattern: "mirna nauzea"
-    grade: I
-    borderline: ["0"]
-    why: "Odchylka bez léčby => I (část klinik nepočítá jako komplikaci => 0)."
+    grade: "0"
+    why: "ROZHODNUTO expertkou FN Brno (label SYN-0003): odezněla spontánně bez léčby => bez komplikace (0). Přísný výklad Dindo by dal I."
   - id: biochemical_leak
     label: "Biochemický únik z drénu bez klinického dopadu"
     category: pistel

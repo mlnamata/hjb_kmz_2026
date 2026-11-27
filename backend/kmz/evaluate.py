@@ -11,13 +11,29 @@ from . import cdc
 
 
 def load_labels(path: str | Path) -> dict[str, str]:
+    """Podporuje formát FN Brno (`pseudonym;operation;dindo_clavien;grade;dindo_clavien_raw;...`) i `case_id,grade`."""
     out = {}
-    with open(path, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
+    with open(path, encoding="utf-8-sig") as f:
+        sample = f.read(2048)
+        f.seek(0)
+        delim = ";" if sample.count(";") > sample.count(",") else ","
+        for row in csv.DictReader(f, delimiter=delim):
+            cid = (row.get("pseudonym") or row.get("case_id") or "").strip()
             g = cdc.normalize(row.get("grade") or row.get("cdc") or row.get("label"))
-            if g:
-                out[row["case_id"].strip()] = g
+            if g is None and row.get("dindo_clavien", "").strip().isdigit():  # 0..7 -> 0,I,II,IIIa,IIIb,IVa,IVb,V
+                g = cdc.GRADES[int(row["dindo_clavien"])]
+            if cid and g:
+                out[cid] = g
     return out
+
+
+def load_label_details(path: str | Path) -> dict[str, dict]:
+    """Celé řádky labelů (vč. dindo_clavien_raw – textový popis komplikace od experta)."""
+    with open(path, encoding="utf-8-sig") as f:
+        sample = f.read(2048)
+        f.seek(0)
+        delim = ";" if sample.count(";") > sample.count(",") else ","
+        return {(r.get("pseudonym") or r.get("case_id")).strip(): r for r in csv.DictReader(f, delimiter=delim)}
 
 
 def metrics(y_true: list[str], y_pred: list[str], classes: list[str] | None = None) -> dict:

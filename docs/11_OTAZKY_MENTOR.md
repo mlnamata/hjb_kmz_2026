@@ -1,10 +1,25 @@
 # Otázky na mentora / zadavatele (FN Brno)
 
+## ✅ ODPOVĚDI Anny Winklerové (pá 27. 11., 18:59–19:07) – PLATÍ PŘEDNOSTNĚ
+1. **Labely dodány:** `labels.csv` (středník): `pseudonym;operation;dindo_clavien;grade;dindo_clavien_raw;_sex;_age_at_op`.
+   `dindo_clavien` 0–7 = 0, I, II, IIIa, IIIb, IVa, IVb, V. Label je **per pacient (nejvyšší stupeň)**, `dindo_clavien_raw` = textový popis.
+   Ukázka 9 řádků: `data/labels_sample.csv`. **Celý soubor dát do `data/labels.csv`** → `python -m kmz.cli eval --labels ../data/labels.csv`.
+2. **Stupeň 0 existuje** („bez komplikací“). Mírná nauzea, která odezněla spontánně = **0** (SYN-0003).
+3. Syntetická data vznikla z anonymizovaných reálných dat. **Reálná data nebudou.** Předpoklad nasazení **on-premise ve FNB**.
+4. **Srovnání s baseline se NEDĚLÁ. Cílem není překonat procenta z paperu.** Cíl: pomoct lékaři a personálu
+   **transparentně klasifikovat** komplikace, **vizualizovat hospitalizaci**, **zprostředkovat rozhodovací proces**,
+   **Human in the Loop**… **„Be original.“**
+5. **Výpočetní kapacitu pořadatel nemá.**
+6. **Odevzdává se:** dashboard pro lékaře + kompletní aplikace + **technický popis, jak to realizovat on-premise
+   v nemocnici (např. s lokálním LLM)** → `docs/12_ON_PREMISE.md`.
+
+---
+
 > Odpovědi zapisuj PŘÍMO sem pod otázku (`**Odpověď:** ...`) a pushni. Ostatní Claudy to čtou.
 > Pokud odpověď mění pravidlo → uprav `config/cdc_rules.yaml` a napiš do commitu `rules:`.
 
 ## 🔴 Kritické (blokují práci)
-1. **Labely:** Dataset (500 syntetických případů) neobsahuje CDC stupně. Dostaneme labely pro train? Kdy, v jakém formátu (CSV `case_id,grade`)? Label je per pacient (nejvyšší stupeň) nebo per komplikace?
+1. ~~**Labely:**~~ (zodpovězeno výše) Dataset (500 syntetických případů) neobsahuje CDC stupně. Dostaneme labely pro train? Kdy, v jakém formátu (CSV `case_id,grade`)? Label je per pacient (nejvyšší stupeň) nebo per komplikace?
    **Odpověď:**
 2. **Evaluace:** Posíláme predikce (formát?), nebo pouštíte náš kód na unseen data? Bude unseen set jiná chirurgická specializace ve stejném XML formátu?
    **Odpověď:**

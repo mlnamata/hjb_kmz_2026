@@ -12,7 +12,7 @@ from pathlib import Path
 from . import cdc, fhir, signals, store
 from .parser import Case, iter_cases, load_case
 from .rules import classify as rules_classify
-from .rules import get_rules
+from .rules import get_rules, ladder
 from .schemas import Prediction
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -104,6 +104,7 @@ class Service:
             "signals": {"enabled": sig["enabled"], "timeline": sig["timeline"], "alerts": [a.model_dump() for a in sig["alerts"]]},
             "risk": {"score": risk_score, "factors": [r.model_dump() for r in risks]},
             "audit": hist,
+            "ladder": ladder(c, p),
             "grade_descriptions": cdc.GRADE_DESCRIPTIONS_CS,
             "replay_until_hours": until_hours,
             "max_hours": max((d.hours for d in self.cases[cid].documents), default=0),
