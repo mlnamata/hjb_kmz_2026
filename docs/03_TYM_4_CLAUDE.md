@@ -19,15 +19,20 @@ Sdílené (měň minimálně a hned pushni): `backend/kmz/schemas.py`, `web/lib/
 ### Claude A – MODEL
 ```
 Jsi Claude A (MODEL) v týmu na Hack jak Brno. Repo: https://github.com/mlnamata/hjb_kmz_2026 (pushujeme na main).
-Naklonuj repo, přečti CLAUDE.md, docs/03_TYM_4_CLAUDE.md (role A), docs/02_STRATEGIE.md, docs/04_DATA.md, docs/05_CDC_PRAVIDLA.md.
-Tvůj úkol: dostat LLM vrstvu (backend/kmz/llm.py + ensemble.py) nad pravidla a změřit to.
-1) Rozjeď predict --method llm na 30 pestrých případech (python -m kmz.cli export-web vybere showcase; nebo vyber podle silver labelů
-   všechny stupně), porovnej se silver labely (data/processed/silver_labels.csv) a vypiš confusion matrix.
-2) Laď prompt (pasti IIIa/IIIb a IVa/IVb, monitorace na JIP), přidej 3–5 few-shot příkladů do systémového promptu (cache!).
-3) Robustnost: vyrob 20 parafrázovaných / "jiná specializace" textů (bez šablonových frází, např. cholecystektomie, kolorektum)
-   s ručně určeným stupněm a změř pravidla vs LLM vs ensemble. Výsledky do results/ a čísla do docs/STATUS.md (sekce A).
-4) Jakmile dorazí expertní labely (docs/11_OTAZKY_MENTOR.md), okamžitě eval a tabulka pro prezentaci.
-5) Předpočítej ensemble predikce pro všech 500 (Message Batches API) -> data/processed/predictions_ensemble.jsonl a pushni.
+Naklonuj repo, přečti CLAUDE.md (hlavně PRIORITY), docs/11_OTAZKY_MENTOR.md (odpovědi zadavatelky!), docs/03_TYM_4_CLAUDE.md
+(role A), docs/02_STRATEGIE.md, docs/04_DATA.md, docs/12_ON_PREMISE.md. Před LLM kódem použij skill claude-api.
+Zadavatelka: baseline se nesrovnává, cílem je transparentnost + HITL + on-premise s LOKÁLNÍM LLM.
+Úkoly:
+1) Eval na expertních labelech: data/labels.csv (formát FN Brno, středník) -> python -m kmz.cli eval; confusion matrix
+   a per-class tabulka do results/ a docs/STATUS.md. Analyzuj každou chybu (je to pravidlo, nebo label?) -> předej B.
+2) LOKÁLNÍ LLM: rozjeď KMZ_LLM_PROVIDER=ollama (Qwen3/Qwen2.5 7–14B nebo Llama 3.x 8B na laptopu s GPU/Apple Silicon),
+   structured output, ověřené citace. Změř na 30 pestrých případech vs labely. Claude API (claude-opus-5-5) jen jako
+   referenční srovnání na syntetice. Výsledky + doporučený model pro on-prem do docs/12_ON_PREMISE.md (sekce model).
+3) „Shrnutí hospitalizace v 5 větách s citacemi“ (když lékař nemá čas číst 30 stran): nový endpoint ve spolupráci s C,
+   předpočítat pro showcase případy (web/public/demo) – D ho zobrazí nahoře v detailu.
+4) Robustnost: 20 ručně napsaných textů „jiná specializace / jiný styl“ (cholecystektomie, kolorektum, bez šablon) s určeným
+   stupněm -> pravidla vs LLM vs ensemble. Do results/robustness.md.
+5) Předpočítej ensemble predikce (Message Batches API nebo lokálně) -> data/processed/predictions_ensemble.jsonl.
 Commituj přes ./scripts/sync.sh "[A] ...". Sahej jen na své soubory.
 ```
 

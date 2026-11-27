@@ -85,7 +85,12 @@ cd web && npm i && npm run dev                     # web, NEXT_PUBLIC_API_URL=ht
 > TODO (Matyáš): doplnit, co přesně je „r.u.ch“ a jak ho používat (odkaz, instalace, příkazy). Dokud tu nic není,
 > řiď se tímto souborem.
 
-## 7. Skills, které používej
+## 7. Dokumenty
+`docs/00_ZADANI.md` (kritéria poroty!) · `01_RESERSE.md` (vítězové, ONTRA) · `02_STRATEGIE.md` · `03_TYM_4_CLAUDE.md` ·
+`04_DATA.md` · `05_CDC_PRAVIDLA.md` · `06_FHIR.md` · `07_PREZENTACE.md` · `08_HARMONOGRAM.md` · `09_ZMENA_30MIN.md` ·
+`10_SKILLS.md` · `11_OTAZKY_MENTOR.md` · `12_ON_PREMISE.md` · `STATUS.md`
+
+## 8. Skills, které používej
 Viz `docs/10_SKILLS.md`. Hlavně: `claude-api` (LLM kód), `frontend-design` + `uxkin:no-ui-slop` (UI),
 `dataviz` (grafy a matice), `anthropic-skills:pptx` (prezentace), `code-review` (před velkým pushem),
 `securitymaxxing:llm` (prompt injection v klinickém textu), `eu-ai-governance:classify-ai-risk` (slide o AI Act).
